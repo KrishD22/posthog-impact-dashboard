@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-12T03:25:01Z",
+  "generatedAt": "2026-12-12T03:30:50Z",
   "dataStatus": {
     "kind": "computed",
     "label": "Computed from complete classification",
@@ -418,7 +418,7 @@
         "prs": [
           {
             "number": 149714,
-            "title": "Warehouse source integrations",
+            "title": "feat(warehouse-sources) template",
             "url": "https://github.com/PostHog/posthog/pull/149714",
             "area": "products/warehouse_sources",
             "type": "feat",
@@ -536,7 +536,7 @@
           },
           {
             "number": 112479,
-            "title": "Warehouse source integrations",
+            "title": "fix(warehouse-sources) template",
             "url": "https://github.com/PostHog/posthog/pull/112479",
             "area": "products/warehouse_sources",
             "type": "fix",
@@ -599,7 +599,7 @@
           },
           {
             "number": 140512,
-            "title": "Warehouse source integrations",
+            "title": "fix(data-warehouse) template",
             "url": "https://github.com/PostHog/posthog/pull/140512",
             "area": "products/data_warehouse",
             "type": "fix",
@@ -620,7 +620,7 @@
           },
           {
             "number": 106874,
-            "title": "Warehouse source integrations",
+            "title": "chore(warehouse-sources) template",
             "url": "https://github.com/PostHog/posthog/pull/106874",
             "area": "products/warehouse_sources",
             "type": "chore",
@@ -641,7 +641,7 @@
           },
           {
             "number": 110610,
-            "title": "Warehouse source integrations",
+            "title": "fix(warehouse-sources-queue) template",
             "url": "https://github.com/PostHog/posthog/pull/110610",
             "area": "products/warehouse_sources_queue",
             "type": "fix",
@@ -662,7 +662,7 @@
           },
           {
             "number": 121338,
-            "title": "Add more support tools as self-driving inbox sources",
+            "title": "feat(signals) template: add more support tools as self-driving inbox sources",
             "url": "https://github.com/PostHog/posthog/pull/121338",
             "area": "products/signals",
             "type": "feat",
@@ -683,7 +683,7 @@
           },
           {
             "number": 149594,
-            "title": "Warehouse source integrations",
+            "title": "feat(data-warehouse) template",
             "url": "https://github.com/PostHog/posthog/pull/149594",
             "area": "products/data_warehouse",
             "type": "feat",
@@ -746,7 +746,7 @@
           },
           {
             "number": 116088,
-            "title": "Warehouse source integrations",
+            "title": "feat(warehouse-sources-queue) template",
             "url": "https://github.com/PostHog/posthog/pull/116088",
             "area": "products/warehouse_sources_queue",
             "type": "feat",
@@ -788,7 +788,7 @@
           },
           {
             "number": 108410,
-            "title": "Adopt deltalite <n>.<n>.<n>",
+            "title": "chore(root) template: adopt deltalite <n>.<n>.<n>",
             "url": "https://github.com/PostHog/posthog/pull/108410",
             "area": "(root)",
             "type": "chore",
@@ -1182,7 +1182,7 @@
         "prs": [
           {
             "number": 111715,
-            "title": "Warehouse source integrations",
+            "title": "fix(warehouse-sources) template",
             "url": "https://github.com/PostHog/posthog/pull/111715",
             "area": "products/warehouse_sources",
             "type": "fix",
@@ -1298,7 +1298,7 @@
           },
           {
             "number": 140201,
-            "title": "Catch up hoglint ledger with master",
+            "title": "chore(root) template: catch up hoglint ledger with master",
             "url": "https://github.com/PostHog/posthog/pull/140201",
             "area": "(root)",
             "type": "chore",
@@ -1926,7 +1926,7 @@
         "prs": [
           {
             "number": 111781,
-            "title": "Warehouse source integrations",
+            "title": "fix(data-warehouse) template",
             "url": "https://github.com/PostHog/posthog/pull/111781",
             "area": "frontend/src/scenes/data-warehouse",
             "type": "fix",
@@ -2044,7 +2044,7 @@
           },
           {
             "number": 111027,
-            "title": "Warehouse source integrations",
+            "title": "feat(data-warehouse) template",
             "url": "https://github.com/PostHog/posthog/pull/111027",
             "area": "frontend/src/scenes/data-warehouse",
             "type": "feat",
@@ -2065,7 +2065,7 @@
           },
           {
             "number": 111178,
-            "title": "Warehouse source integrations",
+            "title": "feat(data-warehouse) template",
             "url": "https://github.com/PostHog/posthog/pull/111178",
             "area": "products/data_warehouse",
             "type": "feat",
@@ -2225,7 +2225,7 @@
         "prs": [
           {
             "number": 122768,
-            "title": "Warehouse source integrations",
+            "title": "feat(data-warehouse) template",
             "url": "https://github.com/PostHog/posthog/pull/122768",
             "area": "frontend/src/scenes/data-warehouse",
             "type": "feat",
@@ -2341,7 +2341,7 @@
           },
           {
             "number": 137357,
-            "title": "Warehouse source integrations",
+            "title": "fix(data-warehouse) template",
             "url": "https://github.com/PostHog/posthog/pull/137357",
             "area": "products/data_warehouse",
             "type": "fix",
@@ -2362,7 +2362,7 @@
           },
           {
             "number": 137927,
-            "title": "Warehouse source integrations",
+            "title": "feat(warehouse-suggestions) template",
             "url": "https://github.com/PostHog/posthog/pull/137927",
             "area": "products/warehouse_suggestions",
             "type": "feat",
@@ -2383,7 +2383,7 @@
           },
           {
             "number": 130190,
-            "title": "Warehouse source integrations",
+            "title": "fix(warehouse-suggestions) template",
             "url": "https://github.com/PostHog/posthog/pull/130190",
             "area": "products/warehouse_suggestions",
             "type": "fix",

@@ -720,9 +720,37 @@ def featured_pr_order(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return ordered
 
 
-def template_family_evidence_title(pattern: str) -> str:
-    if "warehouse source" in pattern.casefold():
+def template_family_evidence_title(
+    pattern: str,
+    change_type: str,
+    area: str,
+) -> str:
+    normalized_pattern = pattern.casefold().strip()
+    warehouse_integration_patterns = {
+        "add warehouse source integration",
+        "implement warehouse source integration",
+        "scaffold warehouse source integration",
+        "add missing tables to source",
+        "add tables to source",
+        "add endpoints to source",
+        "add warehouse source",
+        "scaffold newly-requested source",
+        "add warehouse tables",
+        "implement warehouse source",
+        "implement source integration",
+        "add source support",
+    }
+    if normalized_pattern in warehouse_integration_patterns:
         return "Warehouse source integrations"
+
+    normalized_type = change_type.casefold().strip() or "change"
+    area_segment = area.split("/")[-1].strip() or "cross-team"
+    scope = area_segment.replace("_", "-").strip("()") or "cross-team"
+    conventional_label = f"{normalized_type}({scope}) template"
+
+    if normalized_pattern.endswith("warehouse source agent template"):
+        return conventional_label
+
     cleaned = re.sub(
         r"^(?:feat|fix|chore|refactor|docs|test|perf|build|ci)\s+",
         "",
@@ -730,7 +758,12 @@ def template_family_evidence_title(pattern: str) -> str:
         flags=re.IGNORECASE,
     )
     cleaned = re.sub(r"\s+agent\s+template$", "", cleaned, flags=re.IGNORECASE)
-    return cleaned.replace("_", " ").strip().capitalize() or "Templated changes"
+    cleaned = cleaned.replace("_", " ").strip()
+    return (
+        f"{conventional_label}: {cleaned}"
+        if cleaned
+        else conventional_label
+    )
 
 
 def collapsed_pr_evidence(
@@ -761,7 +794,9 @@ def collapsed_pr_evidence(
         row = dict(representative)
         row["evidenceKind"] = "template_family"
         row["title"] = template_family_evidence_title(
-            str(representative["familyPattern"])
+            str(representative["familyPattern"]),
+            str(representative["type"]),
+            str(representative["area"]),
         )
         row["representativeTitle"] = str(representative["title"])
         row["representativeRawPoints"] = round(

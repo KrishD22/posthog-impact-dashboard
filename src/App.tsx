@@ -310,8 +310,11 @@ function PullRequestRow({ pr }: { pr: PullRequestEvidence }) {
         {isFamily && pr.familySize ? (
           <>
             <strong>
-              {cleanText(pr.title)}: {formatNumber(pr.familySize)}-PR template
-              family, counted as {pr.rawPoints.toFixed(2)} raw
+              {cleanText(pr.title)}
+              {pr.title.toLowerCase().includes('template')
+                ? `, ${formatNumber(pr.familySize)} PRs`
+                : `: ${formatNumber(pr.familySize)}-PR template family`}
+              , counted as {pr.rawPoints.toFixed(2)} raw
             </strong>
             <span>
               Representative #{pr.number}:{' '}
