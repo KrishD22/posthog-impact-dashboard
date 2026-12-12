@@ -130,7 +130,7 @@ function ComponentBreakdown({
       {COMPONENTS.map((component) => {
         const definition = data.methodology.components[component]
         const math = engineer.score.componentMath[component]
-        const calculation = `${math.max} × ${math.raw} ÷ ${math.cohortMaxRaw} = ${engineer.score[component].toFixed(1)}`
+        const calculation = `${math.max} × ln(1 + ${math.raw}) ÷ ln(1 + ${math.cohortMaxRaw}) = ${engineer.score[component].toFixed(1)}`
         const formula = `${definition.formula} This engineer: ${calculation}.`
         return (
           <div
@@ -306,14 +306,19 @@ function PullRequestRow({ pr }: { pr: PullRequestEvidence }) {
       </td>
       <td className="change-cell">
         <strong>{cleanText(pr.title)}</strong>
-        <span>{cleanText(pr.reason)}</span>
+        <span>
+          {cleanText(pr.reason)}
+          {pr.templateFamily && pr.familySize
+            ? ` · template family of ${formatNumber(pr.familySize)}`
+            : ''}
+        </span>
       </td>
       <td className="size-cell">
         {cleanText(pr.significance)}
         {pr.reverted && <small> · reverted</small>}
       </td>
       <td className={`points-cell ${pr.reverted ? 'is-reverted' : ''}`}>
-        <strong>+{pr.points.toFixed(1)}</strong>
+        <strong>{pr.rawPoints.toFixed(2)} raw</strong>
         <a
           aria-label={`Open pull request ${pr.number} on GitHub`}
           href={pr.url}
@@ -349,7 +354,7 @@ function ReviewRow({ review }: { review: ReviewEvidence }) {
         </span>
       </td>
       <td className="points-cell">
-        <strong>+{review.points.toFixed(1)}</strong>
+        <strong>{review.rawPoints.toFixed(2)} raw</strong>
         <a
           aria-label={`Open pull request ${review.pullRequestNumber} on GitHub`}
           href={review.url}
@@ -390,8 +395,8 @@ function DetailPanel({
             <div className="profile-meta">
               <span>@{engineer.engineer.login}</span>
               {engineer.primaryAreas.map((area) => (
-                <span className="area-pill" key={area}>
-                  {cleanText(area)}
+                <span className="area-pill" key={area} title={cleanText(area)}>
+                  {shortArea(cleanText(area))}
                 </span>
               ))}
             </div>
@@ -421,14 +426,14 @@ function DetailPanel({
         <div className="section-heading">
           <h3 id="shipped-title">Shipped evidence</h3>
         </div>
-        <div className="table-scroll">
+        <div className="table-scroll evidence-scroll shipped-scroll">
           <table className="evidence-table shipped-table">
             <thead>
               <tr>
                 <th scope="col">PR</th>
                 <th scope="col">Change</th>
                 <th scope="col">Size</th>
-                <th scope="col">Points</th>
+                <th scope="col">Raw</th>
               </tr>
             </thead>
             <tbody>
@@ -449,13 +454,13 @@ function DetailPanel({
           </span>
         </div>
         {reviews.length > 0 ? (
-          <div className="table-scroll">
+          <div className="table-scroll evidence-scroll reviews-scroll">
             <table className="evidence-table reviews-table">
               <thead>
                 <tr>
                   <th scope="col">Verdict</th>
                   <th scope="col">PR</th>
-                  <th scope="col">Points</th>
+                    <th scope="col">Raw</th>
                 </tr>
               </thead>
               <tbody>
@@ -514,6 +519,18 @@ function Header({ data }: { data: ImpactData }) {
         <i>·</i>
         <span>Every point links to GitHub evidence</span>
       </div>
+      <p className="agent-scale-callout">
+        <strong>Agent-scale output:</strong> one engineer opened{' '}
+        {formatNumber(data.context.agentScale.prCount)} PRs in 90 days, ~
+        {formatNumber(
+          Math.round(
+            data.context.agentScale.templatedWarehousePrCount / 50,
+          ) * 50,
+        )}{' '}
+        of them templated warehouse source integrations. Templated families are
+        counted with diminishing returns, since per-PR scoring overcounts
+        repeated work.
+      </p>
     </header>
   )
 }

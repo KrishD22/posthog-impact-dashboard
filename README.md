@@ -2,8 +2,8 @@
 
 A traceable, 90-day view of engineering impact from pull requests merged into
 `PostHog/posthog`. It connects every score to PR and review evidence instead of
-treating activity volume as impact. The checked-in `public/data.json` currently
-has `dataStatus.kind: mock`, so its rankings are illustrative, not real results.
+treating activity volume as impact. The checked-in `public/data.json` contains
+the complete computed result for the displayed window.
 
 ## Impact definition
 - **Shipped:** Consequence delivered by merged, non-reverted work, weighted by significance and direct user impact.
@@ -46,13 +46,13 @@ Classification resumes from `data/labels.json` and
   changed files per PR.
 - LLM significance and user-facing labels remain judgments, even with cached
   inputs and short traceable reasons.
-- Each PR receives one primary area; cross-area work and breadth outside an
-  engineer's highest-impact area do not increase reach.
+- Each PR receives one deterministic primary path area; cross-area work outside
+  an engineer's highest-impact area does not increase reach.
 - Reviews exclude self-reviews and confirmed bots and retain only one
-  substantive review per reviewer and PR, so additional review activity is not
-  represented.
-- Each component is scaled to the highest raw value in the 90-day cohort.
-  Robustness tests vary weights and rubber-stamp treatment, but not every
-  modeling assumption.
+  strictly substantive review per reviewer and PR.
+- Template families use diminishing returns for shipped and review leverage.
+- Each component uses log scaling against the highest raw value in the 90-day
+  cohort. Robustness tests vary component weights, but not every modeling
+  assumption.
 - Reverted work remains visible for traceability but contributes zero shipped
   value.

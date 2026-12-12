@@ -17,9 +17,10 @@ import sys
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+from statistics import median
 from typing import Any, Iterable
 
-from classify import classification_input, input_hash
+from classify import classification_input, input_hash, primary_area_hint
 from explore import (
     REVERT_TITLE_RE,
     is_confirmed_bot,
@@ -65,8 +66,8 @@ BASELINE_WEIGHTS = {
     "leverage": 0.30,
     "reach": 0.20,
 }
-RUBBER_STAMP_FACTOR = 0.30
-RUBBER_STAMP_RANGE = (0.10, 0.50)
+RUBBER_STAMP_FACTOR = 0.0
+RUBBER_STAMP_RANGE = (0.0, 0.0)
 SENSITIVITY_RUNS = 500
 SIMULATION_SEED = 20261211
 SHARED_CORE_MARKERS = (
@@ -81,35 +82,48 @@ SHARED_CORE_MARKERS = (
     "rust",
     "shared",
 )
+GENERIC_APPROVAL_RE = re.compile(
+    r"^(?:lgtm|looks?\s+good(?:\s+to\s+me)?|approved?|ship\s+it|"
+    r"good\s+to\s+go|nice|great\s+work|thumbs?\s+up)[.!👍\s]*$",
+    re.IGNORECASE,
+)
+TEMPLATE_SIGNAL_LABELS = {
+    "missing-endpoint",
+    "self-driving",
+    "stamphog",
+}
 
 COMPONENT_DEFINITIONS = {
     "shipped": {
         "label": "Shipped",
         "max": 50,
         "formula": (
-            "50 × raw shipped value ÷ highest raw shipped value in the cohort. "
+            "50 × ln(1 + raw shipped value) ÷ ln(1 + cohort maximum raw shipped value). "
             "Raw PR value = significance points (trivial 0, small 0.25, medium "
-            "2.5, large 5) × 1.15 when user-facing × 0 when reverted."
+            "2.5, large 5) × 1.15 when user-facing × 0 when reverted. "
+            "Template families use best weight × (1 + √(N - 1))."
         ),
     },
     "leverage": {
         "label": "Leverage",
         "max": 30,
         "formula": (
-            "30 × raw review value ÷ highest raw review value in the cohort. "
+            "30 × ln(1 + raw review value) ÷ ln(1 + cohort maximum raw review value). "
             "Raw review value = target significance (0.25/1/2/4) × review state "
             "(commented 1, approved 1.1, changes requested 1.5) × substance "
-            "(1 + 0.2 per inline comment, capped at 5, + 0.3 for a body). "
-            "Empty approvals are multiplied by 0.3."
+            "(1 + 0.2 per inline comment, capped at 5, + 0.3 for a qualifying body). "
+            "Only changes requested, inline comments, or non-generic bodies of 40+ "
+            "characters count. Template families use the same diminishing returns."
         ),
     },
     "reach": {
         "label": "Reach",
         "max": 20,
         "formula": (
-            "20 × raw reach value ÷ highest raw reach value in the cohort. "
-            "Raw reach value = square root of non-trivial, unreverted PR count "
-            "in the engineer's highest-impact primary area × 1.25 for shared core."
+            "20 × ln(1 + raw reach value) ÷ ln(1 + cohort maximum raw reach value). "
+            "Raw reach value = square root of family-adjusted, non-trivial, "
+            "unreverted PR count in the engineer's highest-impact primary path area "
+            "× 1.25 for shared core."
         ),
     },
 }
@@ -132,6 +146,11 @@ def parse_args() -> argparse.Namespace:
         "--require-computed",
         action="store_true",
         help="Validate that public/data.json contains computed data and exit.",
+    )
+    parser.add_argument(
+        "--audit-template-titles",
+        action="store_true",
+        help="Print normalized Gilbert09 warehouse title patterns and exit.",
     )
     parser.add_argument(
         "--output",
@@ -161,11 +180,15 @@ def load_json(path: Path) -> dict[str, Any]:
 def atomic_write_json(path: Path, value: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary_path = path.with_suffix(path.suffix + ".tmp")
-    temporary_path.write_text(
-        json.dumps(value, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    temporary_path.replace(path)
+    serialized = json.dumps(value, ensure_ascii=False, indent=2) + "\n"
+    temporary_path.write_text(serialized, encoding="utf-8")
+    try:
+        temporary_path.replace(path)
+    except PermissionError:
+        # Windows preview/indexing processes can hold the destination open for
+        # deletion while still allowing an in-place write.
+        path.write_text(serialized, encoding="utf-8")
+        temporary_path.unlink(missing_ok=True)
 
 
 def load_label_snapshot() -> dict[str, dict[str, Any]]:
@@ -213,6 +236,45 @@ def human_pull_requests(
         for pull_request in raw_data["pullRequests"]
         if not is_confirmed_bot(pull_request.get("author") or {})
     ]
+
+
+def print_template_title_audit(pull_requests: list[dict[str, Any]]) -> None:
+    counts: dict[str, int] = defaultdict(int)
+    type_counts: dict[str, int] = defaultdict(int)
+    label_counts: dict[str, int] = defaultdict(int)
+    samples: dict[str, str] = {}
+    for pull_request in pull_requests:
+        author = pull_request.get("author") or {}
+        if str(author.get("login") or "").casefold() != "gilbert09":
+            continue
+        area = primary_path_area(pull_request)
+        if "warehouse" not in area.casefold():
+            continue
+        title_type, _, _ = title_parts(str(pull_request.get("title") or ""))
+        type_counts[title_type or "(none)"] += 1
+        for label in pull_request.get("labels", {}).get("nodes", []):
+            label_counts[str(label.get("name") or "(empty)").casefold()] += 1
+        pattern = pull_request_family_pattern(pull_request, area)
+        counts[pattern] += 1
+        samples.setdefault(pattern, display_text(pull_request.get("title")))
+    for pattern, count in sorted(
+        counts.items(),
+        key=lambda item: (-item[1], item[0]),
+    )[:100]:
+        print(f"{count:>5} | {pattern} | {samples[pattern]}")
+    print("Types: " + json.dumps(type_counts, sort_keys=True))
+    print(
+        "Labels: "
+        + json.dumps(
+            dict(
+                sorted(
+                    label_counts.items(),
+                    key=lambda item: (-item[1], item[0]),
+                )[:20]
+            ),
+            sort_keys=True,
+        )
+    )
 
 
 def validate_labels(
@@ -282,7 +344,7 @@ def normalized_component(value: float, values: list[float], maximum: float) -> f
     max_raw = max(values, default=0.0)
     if max_raw <= 0:
         return 0.0
-    return maximum * value / max_raw
+    return maximum * math.log1p(value) / math.log1p(max_raw)
 
 
 def is_shared_core(area: str) -> bool:
@@ -339,21 +401,209 @@ def significance_value(label: dict[str, Any]) -> float:
     return base * (1.15 if label["user_facing"] else 1.0)
 
 
+def primary_path_area(pull_request: dict[str, Any]) -> str:
+    title = str(pull_request.get("title") or "")
+    _, scope, _ = title_parts(title)
+    files = list(pull_request.get("files", {}).get("nodes", []))
+    return display_text(primary_area_hint(files, scope))
+
+
+def template_family_pattern(title: str, area: str = "") -> str:
+    title_type, _, description = title_parts(title)
+    normalized = normalize_title(description)
+    normalized = re.sub(r"[`\"']", "", normalized)
+    normalized = re.sub(r"\b\d+\b", "<n>", normalized)
+    normalized = re.sub(r"\s+", " ", normalized).strip(" .:-")
+    warehouse_area = "warehouse" in area.casefold()
+    if warehouse_area and title_type == "feat" and normalized.startswith("add "):
+        return "add warehouse source integration"
+    if warehouse_area and title_type == "feat" and normalized.startswith("implement "):
+        return "implement warehouse source integration"
+    if warehouse_area and title_type == "feat" and normalized.startswith("scaffold "):
+        return "scaffold warehouse source integration"
+
+    patterns = (
+        (
+            r"^add (?:<n>|one|two|three|four|five) missing (?:warehouse )?tables? "
+            r"to (?:the )?.+ source$",
+            "add missing tables to source",
+        ),
+        (
+            r"^add .+ tables? to (?:the )?.+ source$",
+            "add tables to source",
+        ),
+        (
+            r"^add .+ endpoints? to (?:the )?.+ source$",
+            "add endpoints to source",
+        ),
+        (
+            r"^add .+ as (?:a |an )?warehouse source$",
+            "add warehouse source",
+        ),
+        (
+            r"^scaffold (?:<n>|one|two|three|four|five) "
+            r"newly-requested sources?$",
+            "scaffold newly-requested source",
+        ),
+        (
+            r"^add .+ warehouse tables?$",
+            "add warehouse tables",
+        ),
+        (
+            r"^implement .+ warehouse source$",
+            "implement warehouse source",
+        ),
+        (
+            r"^implement .+ source(?: integration)?$",
+            "implement source integration",
+        ),
+        (
+            r"^add support for .+ source$",
+            "add source support",
+        ),
+        (
+            r"^(implement|add|create) .+ "
+            r"(source integration|destination|integration|connector)$",
+            r"\1 \2",
+        ),
+    )
+    for pattern, replacement in patterns:
+        if re.fullmatch(pattern, normalized):
+            return re.sub(pattern, replacement, normalized)
+    return normalized
+
+
+def pull_request_family_pattern(
+    pull_request: dict[str, Any],
+    area: str,
+) -> str:
+    title = str(pull_request.get("title") or "")
+    title_type, _, _ = title_parts(title)
+    labels = {
+        str(label.get("name") or "").casefold()
+        for label in pull_request.get("labels", {}).get("nodes", [])
+    }
+    if (
+        "warehouse" in area.casefold()
+        and title_type in {"feat", "fix", "chore"}
+        and labels & TEMPLATE_SIGNAL_LABELS
+    ):
+        return f"{title_type} warehouse source agent template"
+    return template_family_pattern(title, area)
+
+
+def family_adjusted_value(raw_values: Iterable[float]) -> float:
+    positive = [float(value) for value in raw_values if float(value) > 0]
+    if not positive:
+        return 0.0
+    return max(positive) * (1.0 + math.sqrt(len(positive) - 1))
+
+
+def annotate_family_adjustments(items: list[dict[str, Any]]) -> float:
+    grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for item in items:
+        grouped[str(item["_familyKey"])].append(item)
+
+    total = 0.0
+    for family_items in grouped.values():
+        raw_values = [float(item["_rawPoints"]) for item in family_items]
+        family_total = family_adjusted_value(raw_values)
+        total += family_total
+        physical_size = len(family_items)
+        positive_size = sum(value > 0 for value in raw_values)
+        for item, raw_value in zip(family_items, raw_values, strict=True):
+            remaining = list(raw_values)
+            remaining.remove(raw_value)
+            item["_familyRemovalDelta"] = max(
+                family_total - family_adjusted_value(remaining),
+                0.0,
+            )
+            item["familySize"] = physical_size
+            item["familyScoredSize"] = positive_size
+            item["templateFamily"] = physical_size > 1
+            item["familyPattern"] = str(item["_familyPattern"])
+    return total
+
+
+def pr_metrics(
+    items: list[dict[str, Any]],
+    omitted_number: int | None = None,
+) -> tuple[float, dict[str, dict[str, float | int]], str, float]:
+    grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for item in items:
+        if omitted_number is not None and int(item["number"]) == omitted_number:
+            continue
+        if float(item["_rawPoints"]) <= 0:
+            continue
+        grouped[str(item["_familyKey"])].append(item)
+
+    areas: dict[str, dict[str, float | int]] = defaultdict(
+        lambda: {
+            "prCount": 0,
+            "effectiveCount": 0.0,
+            "shippedRaw": 0.0,
+        }
+    )
+    shipped_raw = 0.0
+    for family_items in grouped.values():
+        area = str(family_items[0]["area"])
+        family_raw = family_adjusted_value(
+            float(item["_rawPoints"]) for item in family_items
+        )
+        effective_count = 1.0 + math.sqrt(len(family_items) - 1)
+        shipped_raw += family_raw
+        areas[area]["prCount"] = int(areas[area]["prCount"]) + len(family_items)
+        areas[area]["effectiveCount"] = (
+            float(areas[area]["effectiveCount"]) + effective_count
+        )
+        areas[area]["shippedRaw"] = float(areas[area]["shippedRaw"]) + family_raw
+
+    if not areas:
+        return shipped_raw, areas, "", 0.0
+    dominant_area, dominant = max(
+        areas.items(),
+        key=lambda item: (
+            float(item[1]["shippedRaw"]),
+            float(item[1]["effectiveCount"]),
+            item[0],
+        ),
+    )
+    reach_raw = math.sqrt(float(dominant["effectiveCount"])) * (
+        1.25 if is_shared_core(dominant_area) else 1.0
+    )
+    return shipped_raw, areas, dominant_area, reach_raw
+
+
+def generic_approval_body(body: str) -> bool:
+    normalized = re.sub(r"[*_`>#-]", " ", body)
+    normalized = re.sub(r"\s+", " ", normalized).strip()
+    return bool(GENERIC_APPROVAL_RE.fullmatch(normalized))
+
+
 def review_raw_value(
     review: dict[str, Any],
     target_label: dict[str, Any],
-    rubber_stamp_factor: float,
+    _rubber_stamp_factor: float,
 ) -> tuple[float, float, bool, bool]:
     state = str(review.get("state") or "")
     comments = int(review.get("comments", {}).get("totalCount") or 0)
-    body_present = bool(str(review.get("body") or "").strip())
-    rubber_stamp = state == "APPROVED" and comments == 0 and not body_present
-    substantive = comments > 0 or body_present or state == "CHANGES_REQUESTED"
+    body = str(review.get("body") or "").strip()
+    body_qualifies = len(body) >= 40 and not generic_approval_body(body)
+    substantive = (
+        state == "CHANGES_REQUESTED"
+        or comments >= 1
+        or body_qualifies
+    )
+    rubber_stamp = state == "APPROVED" and not substantive
     target_points = REVIEW_TARGET_POINTS[str(target_label["significance"])]
     state_factor = REVIEW_STATE_FACTORS.get(state, 0.0)
-    substance_factor = 1.0 + 0.2 * min(comments, 5) + (0.3 if body_present else 0.0)
+    substance_factor = (
+        1.0
+        + 0.2 * min(comments, 5)
+        + (0.3 if body_qualifies else 0.0)
+    )
     pre_rubber_value = target_points * state_factor * substance_factor
-    value = pre_rubber_value * rubber_stamp_factor if rubber_stamp else pre_rubber_value
+    value = pre_rubber_value if substantive else 0.0
     return value, pre_rubber_value, rubber_stamp, substantive
 
 
@@ -502,17 +752,17 @@ def sensitivity_top_five(
         for login, leverage_value in zip(logins, leverage_values, strict=True):
             record = records[login]
             shipped_ratio = (
-                record["shippedRaw"] / shipped_max_raw
+                math.log1p(record["shippedRaw"]) / math.log1p(shipped_max_raw)
                 if shipped_max_raw
                 else 0.0
             )
             leverage_ratio = (
-                leverage_value / leverage_max_raw
+                math.log1p(leverage_value) / math.log1p(leverage_max_raw)
                 if leverage_max_raw
                 else 0.0
             )
             reach_ratio = (
-                record["reachRaw"] / reach_max_raw
+                math.log1p(record["reachRaw"]) / math.log1p(reach_max_raw)
                 if reach_max_raw
                 else 0.0
             )
@@ -537,31 +787,8 @@ def reach_without_pr(
     record: dict[str, Any],
     omitted_number: int,
 ) -> float:
-    areas: dict[str, dict[str, float | int]] = defaultdict(
-        lambda: {"prCount": 0, "shippedRaw": 0.0}
-    )
-    for item in record["prs"]:
-        if int(item["number"]) == omitted_number:
-            continue
-        raw_points = float(item["_rawPoints"])
-        if raw_points <= 0 or item["significance"] == "trivial":
-            continue
-        area = str(item["area"])
-        areas[area]["prCount"] = int(areas[area]["prCount"]) + 1
-        areas[area]["shippedRaw"] = float(areas[area]["shippedRaw"]) + raw_points
-    if not areas:
-        return 0.0
-    dominant_area, dominant = max(
-        areas.items(),
-        key=lambda item: (
-            float(item[1]["shippedRaw"]),
-            int(item[1]["prCount"]),
-            item[0],
-        ),
-    )
-    return math.sqrt(int(dominant["prCount"])) * (
-        1.25 if is_shared_core(dominant_area) else 1.0
-    )
+    _, _, _, reach_raw = pr_metrics(record["prs"], omitted_number)
+    return reach_raw
 
 
 def build_score_audit(
@@ -590,7 +817,7 @@ def build_score_audit(
             pr_item_by_number[number] = item
         for review in record["reviews"]:
             review_contributions[int(review["pullRequestNumber"])].append(
-                (login, float(review["_rawPoints"]))
+                (login, float(review["_familyRemovalDelta"]))
             )
 
     pull_request_by_number = {
@@ -607,7 +834,7 @@ def build_score_audit(
         if author is not None:
             item = pr_item_by_number[number]
             shipped_override[author] = max(
-                shipped_baseline[author] - float(item["_rawPoints"]),
+                shipped_baseline[author] - float(item["_familyRemovalDelta"]),
                 0.0,
             )
             if float(item["_rawPoints"]) > 0:
@@ -643,19 +870,19 @@ def build_score_audit(
             reach_raw = reach_override.get(login, reach_baseline[login])
             shipped_score = (
                 COMPONENT_MAX["shipped"]
-                * shipped_raw / shipped_max_raw
+                * math.log1p(shipped_raw) / math.log1p(shipped_max_raw)
                 if shipped_max_raw
                 else 0.0
             )
             leverage_score = (
                 COMPONENT_MAX["leverage"]
-                * leverage_raw / leverage_max_raw
+                * math.log1p(leverage_raw) / math.log1p(leverage_max_raw)
                 if leverage_max_raw
                 else 0.0
             )
             reach_score = (
                 COMPONENT_MAX["reach"]
-                * reach_raw / reach_max_raw
+                * math.log1p(reach_raw) / math.log1p(reach_max_raw)
                 if reach_max_raw
                 else 0.0
             )
@@ -701,6 +928,9 @@ def build_score_audit(
                 "reverted": bool(item["reverted"]),
                 "revertFactor": 0.0 if item["reverted"] else 1.0,
                 "rawWeight": float(item["_rawPoints"]),
+                "familySize": int(item["familySize"]),
+                "familyPattern": str(item["familyPattern"]),
+                "familyRemovalDelta": float(item["_familyRemovalDelta"]),
             }
             for item in top_record["prs"]
         ),
@@ -728,7 +958,7 @@ def build_score_audit(
             "rawPrWeightSum": round(shipped_baseline[top_login], 6),
             "cohortMaxRaw": round(shipped_max_raw, 6),
             "score": round(float(top_record["shippedScore"]), 6),
-            "formula": "50 × rawPrWeightSum ÷ cohortMaxRaw",
+            "formula": "50 × ln(1 + rawPrWeightSum) ÷ ln(1 + cohortMaxRaw)",
             "prWeights": pr_weights,
         },
         "leverage": {
@@ -740,14 +970,14 @@ def build_score_audit(
             "rawAfterFactor": round(leverage_baseline[top_login], 6),
             "cohortMaxRaw": round(leverage_max_raw, 6),
             "score": round(float(top_record["leverageScore"]), 6),
-            "formula": "30 × rawAfterFactor ÷ cohortMaxRaw",
+            "formula": "30 × ln(1 + rawAfterFactor) ÷ ln(1 + cohortMaxRaw)",
         },
         "reach": {
             "primaryArea": str(top_record.get("dominantArea") or ""),
             "raw": round(reach_baseline[top_login], 6),
             "cohortMaxRaw": round(reach_max_raw, 6),
             "score": round(float(top_record["reachScore"]), 6),
-            "formula": "20 × raw ÷ cohortMaxRaw",
+            "formula": "20 × ln(1 + raw) ÷ ln(1 + cohortMaxRaw)",
         },
         "total": round(float(top_record["totalScore"]), 6),
     }
@@ -837,6 +1067,8 @@ def build_dashboard_data(
             "areas": defaultdict(lambda: {"prCount": 0, "shippedRaw": 0.0}),
         }
     )
+    family_key_by_pr: dict[int, str] = {}
+    family_audit_rows: list[dict[str, Any]] = []
 
     for login, authored in authored_by.items():
         record = records[login]
@@ -845,11 +1077,10 @@ def build_dashboard_data(
             label = labels[str(number)]
             reverted = number in reverted_by
             raw_points = 0.0 if reverted else significance_value(label)
-            record["shippedRaw"] += raw_points
-            area = display_text(label["area"])
-            if raw_points > 0 and label["significance"] != "trivial":
-                record["areas"][area]["prCount"] += 1
-                record["areas"][area]["shippedRaw"] += raw_points
+            area = primary_path_area(pull_request)
+            family_pattern = pull_request_family_pattern(pull_request, area)
+            family_key = f"{login}\x1f{area}\x1f{family_pattern}"
+            family_key_by_pr[number] = family_key
             title_type, _, _ = title_parts(str(pull_request.get("title") or ""))
             record["prs"].append(
                 {
@@ -864,25 +1095,47 @@ def build_dashboard_data(
                     "reverted": reverted,
                     "revertedBy": reverted_by.get(number, []),
                     "_rawPoints": raw_points,
+                    "_familyKey": family_key,
+                    "_familyPattern": family_pattern,
                 }
             )
 
-        if record["areas"]:
-            dominant_area, dominant = max(
-                record["areas"].items(),
-                key=lambda item: (
-                    float(item[1]["shippedRaw"]),
-                    int(item[1]["prCount"]),
-                    item[0],
-                ),
+        annotate_family_adjustments(record["prs"])
+        (
+            record["shippedRaw"],
+            record["areas"],
+            record["dominantArea"],
+            record["reachRaw"],
+        ) = pr_metrics(record["prs"])
+        grouped_prs: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for item in record["prs"]:
+            grouped_prs[str(item["_familyKey"])].append(item)
+        for family_items in grouped_prs.values():
+            if len(family_items) <= 1:
+                continue
+            family_audit_rows.append(
+                {
+                    "author": login,
+                    "area": str(family_items[0]["area"]),
+                    "pattern": str(family_items[0]["familyPattern"]),
+                    "size": len(family_items),
+                    "bestRaw": max(
+                        float(item["_rawPoints"]) for item in family_items
+                    ),
+                    "adjustedRaw": family_adjusted_value(
+                        float(item["_rawPoints"]) for item in family_items
+                    ),
+                }
             )
-            shared_core = is_shared_core(dominant_area)
-            record["dominantArea"] = dominant_area
-            record["reachRaw"] = math.sqrt(int(dominant["prCount"])) * (
-                1.25 if shared_core else 1.0
-            )
-        else:
-            record["dominantArea"] = ""
+
+    bill_audit: dict[str, Any] = {
+        "reviewCount": 0,
+        "substantiveReviewCount": 0,
+        "onGilbertPrCount": 0,
+        "onGilbertSubstantiveCount": 0,
+        "approvalMinutes": [],
+        "samples": [],
+    }
 
     for pull_request in pull_requests:
         target_number = int(pull_request["number"])
@@ -909,16 +1162,54 @@ def build_dashboard_data(
                 best_by_reviewer[key] = review
 
         for reviewer_login, review in best_by_reviewer.items():
-            value, pre_rubber, rubber_stamp, substantive = review_raw_value(
+            review_body = str(review.get("body") or "").strip()
+            review_state = str(review.get("state") or "COMMENTED")
+            value, _pre_rubber, rubber_stamp, substantive = review_raw_value(
                 review,
                 target_label,
                 RUBBER_STAMP_FACTOR,
             )
+            if reviewer_login == "bill-ph":
+                bill_audit["reviewCount"] += 1
+                if author_login == "gilbert09":
+                    bill_audit["onGilbertPrCount"] += 1
+                if substantive:
+                    bill_audit["substantiveReviewCount"] += 1
+                    if author_login == "gilbert09":
+                        bill_audit["onGilbertSubstantiveCount"] += 1
+                if review_state == "APPROVED":
+                    created_at = str(pull_request.get("createdAt") or "")
+                    submitted_at = str(review.get("submittedAt") or "")
+                    if created_at and submitted_at:
+                        opened = datetime.fromisoformat(
+                            created_at.replace("Z", "+00:00")
+                        )
+                        submitted = datetime.fromisoformat(
+                            submitted_at.replace("Z", "+00:00")
+                        )
+                        bill_audit["approvalMinutes"].append(
+                            max((submitted - opened).total_seconds() / 60.0, 0.0)
+                        )
+                if len(bill_audit["samples"]) < 5 and review_body:
+                    bill_audit["samples"].append(
+                        {
+                            "pullRequestNumber": target_number,
+                            "pullRequestTitle": display_text(
+                                pull_request.get("title")
+                            ),
+                            "targetAuthor": author_login,
+                            "state": review_state,
+                            "comments": int(
+                                review.get("comments", {}).get("totalCount") or 0
+                            ),
+                            "body": display_text(review_body)[:500],
+                        }
+                    )
+
+            if not substantive or value <= 0:
+                continue
             record = records[reviewer_login]
-            if rubber_stamp:
-                record["leverageRubberRaw"] += pre_rubber
-            else:
-                record["leverageCoreRaw"] += pre_rubber
+            family_key = family_key_by_pr[target_number]
             record["reviews"].append(
                 {
                     "pullRequestNumber": target_number,
@@ -926,18 +1217,48 @@ def build_dashboard_data(
                         pull_request.get("title")
                     ),
                     "url": str(pull_request.get("url") or ""),
-                    "state": str(review.get("state") or "COMMENTED"),
+                    "state": review_state,
                     "commentCount": int(
                         review.get("comments", {}).get("totalCount") or 0
                     ),
-                    "bodyPresent": bool(
-                        str(review.get("body") or "").strip()
-                    ),
+                    "bodyPresent": bool(review_body),
+                    "bodyLength": len(review_body),
                     "substantive": substantive,
                     "rubberStamp": rubber_stamp,
                     "_rawPoints": value,
+                    "_familyKey": family_key,
+                    "_familyPattern": pull_request_family_pattern(
+                        pull_request,
+                        primary_path_area(pull_request),
+                    ),
                 }
             )
+
+    for record in records.values():
+        record["leverageCoreRaw"] = annotate_family_adjustments(
+            record["reviews"]
+        )
+        record["leverageRubberRaw"] = 0.0
+        record["leverageRaw"] = record["leverageCoreRaw"]
+
+    approval_minutes = list(bill_audit.pop("approvalMinutes"))
+    bill_audit["medianApprovalMinutes"] = (
+        round(float(median(approval_minutes)), 2)
+        if approval_minutes
+        else None
+    )
+    bill_audit["gilbertReviewSharePercent"] = round(
+        100.0
+        * int(bill_audit["onGilbertPrCount"])
+        / int(bill_audit["reviewCount"]),
+        2,
+    ) if bill_audit["reviewCount"] else 0.0
+    bill_audit["gilbertSubstantiveSharePercent"] = round(
+        100.0
+        * int(bill_audit["onGilbertSubstantiveCount"])
+        / int(bill_audit["substantiveReviewCount"]),
+        2,
+    ) if bill_audit["substantiveReviewCount"] else 0.0
 
     # Keep only people with a measurable contribution in at least one component.
     records = {
@@ -950,12 +1271,6 @@ def build_dashboard_data(
             or record["reachRaw"] > 0
         )
     }
-    for record in records.values():
-        record["leverageRaw"] = (
-            record["leverageCoreRaw"]
-            + record["leverageRubberRaw"] * RUBBER_STAMP_FACTOR
-        )
-
     shipped_values = [record["shippedRaw"] for record in records.values()]
     leverage_values = [record["leverageRaw"] for record in records.values()]
     reach_values = [record["reachRaw"] for record in records.values()]
@@ -995,6 +1310,12 @@ def build_dashboard_data(
         ),
     )
     score_audit = build_score_audit(records, ranked, pull_requests)
+    top_template_families = sorted(
+        family_audit_rows,
+        key=lambda item: (-int(item["size"]), str(item["author"]), str(item["pattern"])),
+    )[:10]
+    score_audit["templateFamilies"] = top_template_families
+    score_audit["billReviewAudit"] = bill_audit
 
     engineers: list[dict[str, Any]] = []
     for rank, (login, record) in enumerate(ranked[:8], 1):
@@ -1058,9 +1379,15 @@ def build_dashboard_data(
         )
 
         for item in ordered_prs:
-            item.pop("_rawPoints", None)
+            item["rawPoints"] = round(float(item["_rawPoints"]), 2)
+            for key in list(item):
+                if key.startswith("_"):
+                    item.pop(key, None)
         for item in ordered_reviews:
-            item.pop("_rawPoints", None)
+            item["rawPoints"] = round(float(item["_rawPoints"]), 3)
+            for key in list(item):
+                if key.startswith("_"):
+                    item.pop(key, None)
 
         engineers.append(
             {
@@ -1250,9 +1577,15 @@ def build_dashboard_data(
     ai_attribution = metadata.get("aiAttribution") or {}
     human_count = len(pull_requests)
     bot_count = len(all_pull_requests) - human_count
+    gilbert_template_count = sum(
+        int(item["size"])
+        for item in family_audit_rows
+        if item["author"] == "gilbert09"
+        and "warehouse" in str(item["area"]).casefold()
+    )
 
     dashboard_data = {
-        "schemaVersion": 3,
+        "schemaVersion": 4,
         "generatedAt": utc_timestamp(),
         "dataStatus": {
             "kind": "computed",
@@ -1288,6 +1621,13 @@ def build_dashboard_data(
             "aiAttributionPercent": float(
                 ai_attribution.get("percentOfHumanAuthoredPrs") or 0
             ),
+            "agentScale": {
+                "login": "Gilbert09",
+                "prCount": int(
+                    author_activity.get("gilbert09", {}).get("prCount", 0)
+                ),
+                "templatedWarehousePrCount": gilbert_template_count,
+            },
         },
         "methodology": {
             "scoreWeights": BASELINE_WEIGHTS,
@@ -1299,12 +1639,13 @@ def build_dashboard_data(
             "generatedFilesExcluded": True,
             "formula": (
                 "Impact score = Shipped (50 max) + Leverage (30 max) + Reach "
-                "(20 max). Each component is scaled against the cohort's highest "
-                "raw value for that component."
+                "(20 max). Each component uses log scaling against the cohort "
+                "maximum: max points × ln(1 + raw) / ln(1 + cohort max raw). "
+                "Template families use best weight × (1 + √(N - 1))."
             ),
             "robustnessExplanation": (
                 "Top-five frequency across 500 deterministic simulations. Component "
-                "weights vary by 20% and empty-approval credit varies from 0.1 to 0.5."
+                "weights vary by 20%. Non-substantive approvals receive zero credit."
             ),
             "limitations": (
                 "GitHub cannot show incidents, mentoring, strategy, customer calls, "
@@ -1360,6 +1701,9 @@ def main() -> int:
         raw_data = load_json(RAW_PATH)
         metadata = load_json(META_PATH)
         pull_requests = human_pull_requests(raw_data)
+        if args.audit_template_titles:
+            print_template_title_audit(pull_requests)
+            return 0
         labels = load_label_snapshot()
         validate_labels(pull_requests, labels)
         print(
@@ -1390,6 +1734,25 @@ def main() -> int:
             f"{leave_one_out['scenariosTested']:,} PR removals)."
         )
         print("Reverted PR shipped-weight audit: passed (0 nonzero).")
+        print("Largest template families:")
+        for index, family in enumerate(score_audit["templateFamilies"], 1):
+            print(
+                f"  {index:>2}. {family['size']:,} PRs | "
+                f"{family['author']} | {family['area']} | {family['pattern']}"
+            )
+        bill = score_audit["billReviewAudit"]
+        print(
+            "bill-ph review audit: "
+            f"{bill['onGilbertPrCount']:,}/{bill['reviewCount']:,} reviews "
+            f"({bill['gilbertReviewSharePercent']:.2f}%) on Gilbert09 PRs; "
+            f"median approval {bill['medianApprovalMinutes']} minutes; "
+            f"{bill['substantiveReviewCount']:,} pass the strict substantive rule."
+        )
+        for sample in bill["samples"]:
+            print(
+                f"  #{sample['pullRequestNumber']} [{sample['state']}] "
+                f"{sample['body']}"
+            )
         print(change_message)
         return 0
     except IncompleteClassificationError as exc:

@@ -1,7 +1,7 @@
 export type ScoreComponent = 'shipped' | 'leverage' | 'reach'
 
 export interface ImpactData {
-  schemaVersion: 3
+  schemaVersion: 4
   generatedAt: string
   dataStatus: {
     kind: 'mock' | 'computed'
@@ -30,6 +30,11 @@ export interface ImpactData {
     humanAuthoredPrCount: number
     aiAttributedHumanPrCount: number
     aiAttributionPercent: number
+    agentScale: {
+      login: string
+      prCount: number
+      templatedWarehousePrCount: number
+    }
   }
   methodology: {
     scoreWeights: Record<ScoreComponent, number>
@@ -132,9 +137,13 @@ export interface PullRequestEvidence {
   type: string
   significance: 'trivial' | 'small' | 'medium' | 'large'
   points: number
+  rawPoints: number
   reason: string
   reverted: boolean
   revertedBy?: number[]
+  familySize?: number
+  templateFamily?: boolean
+  familyPattern?: string
 }
 
 export interface ReviewEvidence {
@@ -147,6 +156,7 @@ export interface ReviewEvidence {
   substantive?: boolean
   rubberStamp?: boolean
   points: number
+  rawPoints: number
 }
 
 export interface ReachEvidence {

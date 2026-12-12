@@ -46,6 +46,7 @@ html,
 body,
 #root {
   width: 100%;
+  height: 100%;
   min-height: 100%;
   margin: 0;
 }
@@ -153,6 +154,22 @@ table,
 .header-meta i {
   color: var(--text-meta);
   font-style: normal;
+}
+
+.agent-scale-callout {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.4;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fafaf9;
+}
+
+.agent-scale-callout strong {
+  color: var(--text);
+  font-weight: 600;
 }
 
 .dashboard-main {
@@ -580,6 +597,11 @@ table,
   margin-top: 28px;
 }
 
+.evidence-scroll {
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
 .section-heading {
   display: flex;
   align-items: baseline;
@@ -901,18 +923,211 @@ table,
 }
 
 @media (min-width: 1001px) {
+  body {
+    overflow: hidden;
+  }
+
+  .dashboard-shell {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) 184px;
+    gap: 12px;
+    height: 100dvh;
+    padding: 14px 24px;
+    overflow: hidden;
+  }
+
+  .dashboard-header {
+    margin-bottom: 0;
+  }
+
+  .date-range {
+    margin-bottom: 2px;
+  }
+
+  .subtitle {
+    margin-top: 3px;
+  }
+
+  .method-link {
+    margin-top: 14px;
+  }
+
+  .header-meta {
+    margin-top: 8px;
+    padding-top: 7px;
+  }
+
+  .agent-scale-callout {
+    margin-top: 6px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .dashboard-main {
+    min-height: 0;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+
   .ranking-panel {
     flex: 0 1 40%;
     max-width: 560px;
+    height: 100%;
+    padding: 10px 14px;
+    overflow: hidden;
+  }
+
+  .ranking-panel .panel-heading {
+    margin-bottom: 6px;
+  }
+
+  .ranking-panel .panel-heading p {
+    margin-top: 1px;
+  }
+
+  .leaderboard-table {
+    min-width: 440px;
+  }
+
+  .leaderboard-table th {
+    padding-bottom: 4px;
+  }
+
+  .leaderboard-table td {
+    height: auto;
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  .outside-ranking {
+    margin-top: 8px;
+  }
+
+  .outside-ranking h3 {
+    margin-bottom: 3px;
+  }
+
+  .outside-table th,
+  .outside-table td {
+    padding-top: 3px;
+    padding-bottom: 3px;
   }
 
   .detail-panel {
+    display: flex;
     flex-grow: 1;
+    height: 100%;
     width: auto;
+    padding: 14px 16px;
+    overflow: hidden;
+    flex-direction: column;
+  }
+
+  .profile-header {
+    gap: 12px;
+  }
+
+  .profile-meta {
+    gap: 4px;
+  }
+
+  .profile-identity > img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .profile-score strong {
+    font-size: 38px;
+  }
+
+  .profile-summary {
+    margin-top: 6px;
+    line-height: 1.35;
+  }
+
+  .score-breakdown {
+    margin-top: 6px;
+  }
+
+  .breakdown-bar {
+    margin-top: 5px;
+  }
+
+  .component-grid {
+    margin-top: 4px;
+  }
+
+  .component-stat > strong {
+    margin-top: 0;
+    font-size: 18px;
+  }
+
+  .component-stat small {
+    margin-top: 0;
+    line-height: 1.2;
+  }
+
+  .evidence-section {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    margin-top: 8px;
+  }
+
+  .shipped-scroll {
+    max-height: 92px;
+  }
+
+  .reviews-scroll {
+    max-height: 76px;
+  }
+
+  .evidence-table th,
+  .evidence-table td {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  .method-panel {
+    height: 184px;
+    margin-top: 0;
+  }
+
+  .tab-list button {
+    min-height: 34px;
+  }
+
+  .tab-content {
+    height: 149px;
+    padding: 10px 16px;
+    overflow: auto;
+  }
+
+  .activity-comparison {
+    grid-template-columns: minmax(230px, 0.7fr) minmax(560px, 1.3fr);
+    gap: 24px;
+  }
+
+  .activity-takeaway p {
+    margin-top: 5px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .activity-table th,
+  .activity-table td,
+  .tab-content th,
+  .tab-content td {
+    padding-top: 3px;
+    padding-bottom: 3px;
   }
 }
 
 @media (max-width: 1000px) {
+  body {
+    overflow: auto;
+  }
+
   .ranking-panel,
   .detail-panel {
     flex-basis: 100%;
