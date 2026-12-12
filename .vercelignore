@@ -1,0 +1,20 @@
+# Local secrets
+.env
+.env.*
+
+# Raw, enriched, classified, and checkpointed analysis data
+data/
+**/raw_prs.json
+**/labels.json
+**/*.checkpoint.jsonl
+
+# Analysis code, caches, and documentation are not needed by the frontend build
+scripts/
+docs/
+**/__pycache__/
+**/*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+pyproject.toml

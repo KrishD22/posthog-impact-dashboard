@@ -1,0 +1,1792 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-12-12T01:31:27Z",
+  "dataStatus": {
+    "kind": "computed",
+    "label": "Computed from complete classification",
+    "detail": "All 19,663 human-authored PRs have current LLM labels. Every displayed point is traceable to GitHub evidence.",
+    "classificationComplete": true,
+    "classifiedPrCount": 19663,
+    "requiredPrCount": 19663
+  },
+  "copy": {
+    "title": "Most impactful engineers at PostHog",
+    "subtitle": "Sep 12 to Dec 11, 2026. Ranked by consequence, not activity."
+  },
+  "window": {
+    "start": "2026-09-12T22:22:55Z",
+    "end": "2026-12-11T22:22:55Z",
+    "days": 90
+  },
+  "completeness": {
+    "fetchedPrCount": 22177,
+    "githubPrCount": 22177,
+    "countsMatch": true
+  },
+  "context": {
+    "excludedBotPrCount": 2514,
+    "humanAuthoredPrCount": 19663,
+    "aiAttributedHumanPrCount": 12464,
+    "aiAttributionPercent": 63.39
+  },
+  "methodology": {
+    "scoreWeights": {
+      "shipped": 0.5,
+      "leverage": 0.3,
+      "reach": 0.2
+    },
+    "components": {
+      "shipped": {
+        "label": "Shipped",
+        "max": 50,
+        "formula": "50 × raw shipped value ÷ highest raw shipped value in the cohort. Raw PR value = significance points (trivial 0, small 0.25, medium 2.5, large 5) × 1.15 when user-facing × 0 when reverted."
+      },
+      "leverage": {
+        "label": "Leverage",
+        "max": 30,
+        "formula": "30 × raw review value ÷ highest raw review value in the cohort. Raw review value = target significance (0.25/1/2/4) × review state (commented 1, approved 1.1, changes requested 1.5) × substance (1 + 0.2 per inline comment, capped at 5, + 0.3 for a body). Empty approvals are multiplied by 0.3."
+      },
+      "reach": {
+        "label": "Reach",
+        "max": 20,
+        "formula": "20 × raw reach value ÷ highest raw reach value in the cohort. Raw reach value = square root of non-trivial, unreverted PR count in the engineer's highest-impact primary area × 1.25 for shared core."
+      }
+    },
+    "rubberStampFactor": 0.3,
+    "rubberStampFactorRange": [
+      0.1,
+      0.5
+    ],
+    "sensitivityRuns": 500,
+    "simulationSeed": 20261211,
+    "generatedFilesExcluded": true,
+    "formula": "Impact score = Shipped (50 max) + Leverage (30 max) + Reach (20 max). Each component is scaled against the cohort's highest raw value for that component.",
+    "robustnessExplanation": "Top-five frequency across 500 deterministic simulations. Component weights vary by 20% and empty-approval credit varies from 0.1 to 0.5.",
+    "limitations": "GitHub cannot show incidents, mentoring, strategy, customer calls, or invisible coordination. Use this ranking as evidence, not a verdict."
+  },
+  "activityComparison": {
+    "prCountTop": [
+      {
+        "login": "Gilbert09",
+        "name": "Tom Owers",
+        "impactRank": 1,
+        "activityRank": 1,
+        "prCount": 3758,
+        "linesChanged": 1353001,
+        "outsideTop15": false,
+        "reason": "",
+        "metric": "prCount"
+      },
+      {
+        "login": "Silthus",
+        "name": "Michael Reichenbach",
+        "impactRank": 8,
+        "activityRank": 2,
+        "prCount": 719,
+        "linesChanged": 335175,
+        "outsideTop15": false,
+        "reason": "",
+        "metric": "prCount"
+      },
+      {
+        "login": "webjunkie",
+        "name": "Julian Bez",
+        "impactRank": 6,
+        "activityRank": 3,
+        "prCount": 698,
+        "linesChanged": 1873335,
+        "outsideTop15": false,
+        "reason": "",
+        "metric": "prCount"
+      },
+      {
+        "login": "pauldambra",
+        "name": "Paul D'Ambra",
+        "impactRank": 14,
+        "activityRank": 4,
+        "prCount": 615,
+        "linesChanged": 275338,
+        "outsideTop15": false,
+        "reason": "",
+        "metric": "prCount"
+      },
+      {
+        "login": "puemos",
+        "name": "Shy Alter",
+        "impactRank": 13,
+        "activityRank": 5,
+        "prCount": 468,
+        "linesChanged": 255499,
+        "outsideTop15": false,
+        "reason": "",
+        "metric": "prCount"
+      },
+      {
+        "login": "rafaeelaudibert",
+        "name": "Rafael Audibert",
+        "impactRank": 11,
+        "activityRank": 6,
+        "prCount": 464,
+        "linesChanged": 447265,
+        "outsideTop15": false,
+        "reason": "",
+        "metric": "prCount"
+      },
+      {
+        "login": "dmarchuk",
+        "name": "Daniel Marchuk",
+        "impactRank": 7,
+        "activityRank": 7,
+        "prCount": 462,
+        "linesChanged": 219137,
+        "outsideTop15": false,
+        "reason": "",
+        "metric": "prCount"
+      },
+      {
+        "login": "jzhu13",
+        "name": "Jimmy Zhu",
+        "impactRank": 10,
+        "activityRank": 8,
+        "prCount": 419,
+        "linesChanged": 172785,
+        "outsideTop15": false,
+        "reason": "",
+        "metric": "prCount"
+      }
+    ],
+    "linesChangedTop": [
+      {
+        "login": "webjunkie",
+        "name": "Julian Bez",
+        "impactRank": 6,
+        "activityRank": 1,
+        "prCount": 698,
+        "linesChanged": 1873335,
+        "outsideTop15": false,
+        "reason": "",
+        "metric": "linesChanged"
+      },
+      {
+        "login": "Gilbert09",
+        "name": "Tom Owers",
+        "impactRank": 1,
+        "activityRank": 2,
+        "prCount": 3758,
+        "linesChanged": 1353001,
+        "outsideTop15": false,
+        "reason": "",
+        "metric": "linesChanged"
+      },
+      {
+        "login": "rafaeelaudibert",
+        "name": "Rafael Audibert",
+        "impactRank": 11,
+        "activityRank": 3,
+        "prCount": 464,
+        "linesChanged": 447265,
+        "outsideTop15": false,
+        "reason": "",
+        "metric": "linesChanged"
+      },
+      {
+        "login": "frankh",
+        "name": "Frank Hamand",
+        "impactRank": 39,
+        "activityRank": 4,
+        "prCount": 205,
+        "linesChanged": 425344,
+        "outsideTop15": true,
+        "reason": "Large diffs did not translate into equivalent consequence, leverage, or reach.",
+        "metric": "linesChanged"
+      },
+      {
+        "login": "Silthus",
+        "name": "Michael Reichenbach",
+        "impactRank": 8,
+        "activityRank": 5,
+        "prCount": 719,
+        "linesChanged": 335175,
+        "outsideTop15": false,
+        "reason": "",
+        "metric": "linesChanged"
+      },
+      {
+        "login": "arnohillen",
+        "name": "Arno Hillen",
+        "impactRank": 111,
+        "activityRank": 6,
+        "prCount": 13,
+        "linesChanged": 334858,
+        "outsideTop15": true,
+        "reason": "Large diffs did not translate into equivalent consequence, leverage, or reach.",
+        "metric": "linesChanged"
+      },
+      {
+        "login": "cvolzer3",
+        "name": "Chris Volzer",
+        "impactRank": 35,
+        "activityRank": 7,
+        "prCount": 166,
+        "linesChanged": 311101,
+        "outsideTop15": true,
+        "reason": "Large diffs did not translate into equivalent consequence, leverage, or reach.",
+        "metric": "linesChanged"
+      },
+      {
+        "login": "carlos-marchal-ph",
+        "name": "Carlos Marchal",
+        "impactRank": 26,
+        "activityRank": 8,
+        "prCount": 160,
+        "linesChanged": 305876,
+        "outsideTop15": true,
+        "reason": "Large diffs did not translate into equivalent consequence, leverage, or reach.",
+        "metric": "linesChanged"
+      }
+    ],
+    "combinedRows": [
+      {
+        "login": "Gilbert09",
+        "name": "Tom Owers",
+        "impactRank": 1,
+        "prCount": 3758,
+        "prRank": 1,
+        "linesChanged": 1353001,
+        "linesChangedRank": 2
+      },
+      {
+        "login": "webjunkie",
+        "name": "Julian Bez",
+        "impactRank": 6,
+        "prCount": 698,
+        "prRank": 3,
+        "linesChanged": 1873335,
+        "linesChangedRank": 1
+      },
+      {
+        "login": "Silthus",
+        "name": "Michael Reichenbach",
+        "impactRank": 8,
+        "prCount": 719,
+        "prRank": 2,
+        "linesChanged": 335175,
+        "linesChangedRank": 5
+      },
+      {
+        "login": "rafaeelaudibert",
+        "name": "Rafael Audibert",
+        "impactRank": 11,
+        "prCount": 464,
+        "prRank": 6,
+        "linesChanged": 447265,
+        "linesChangedRank": 3
+      },
+      {
+        "login": "pauldambra",
+        "name": "Paul D'Ambra",
+        "impactRank": 14,
+        "prCount": 615,
+        "prRank": 4,
+        "linesChanged": 275338,
+        "linesChangedRank": 9
+      },
+      {
+        "login": "frankh",
+        "name": "Frank Hamand",
+        "impactRank": 39,
+        "prCount": 205,
+        "prRank": 26,
+        "linesChanged": 425344,
+        "linesChangedRank": 4
+      },
+      {
+        "login": "puemos",
+        "name": "Shy Alter",
+        "impactRank": 13,
+        "prCount": 468,
+        "prRank": 5,
+        "linesChanged": 255499,
+        "linesChangedRank": 11
+      },
+      {
+        "login": "arnohillen",
+        "name": "Arno Hillen",
+        "impactRank": 111,
+        "prCount": 13,
+        "prRank": 117,
+        "linesChanged": 334858,
+        "linesChangedRank": 6
+      },
+      {
+        "login": "dmarchuk",
+        "name": "Daniel Marchuk",
+        "impactRank": 7,
+        "prCount": 462,
+        "prRank": 7,
+        "linesChanged": 219137,
+        "linesChangedRank": 13
+      },
+      {
+        "login": "cvolzer3",
+        "name": "Chris Volzer",
+        "impactRank": 35,
+        "prCount": 166,
+        "prRank": 31,
+        "linesChanged": 311101,
+        "linesChangedRank": 7
+      },
+      {
+        "login": "jzhu13",
+        "name": "Jimmy Zhu",
+        "impactRank": 10,
+        "prCount": 419,
+        "prRank": 8,
+        "linesChanged": 172785,
+        "linesChangedRank": 20
+      },
+      {
+        "login": "carlos-marchal-ph",
+        "name": "Carlos Marchal",
+        "impactRank": 26,
+        "prCount": 160,
+        "prRank": 35,
+        "linesChanged": 305876,
+        "linesChangedRank": 8
+      }
+    ],
+    "spearman": {
+      "coefficient": 0.9329,
+      "sampleSize": 194,
+      "top30Coefficient": 0.3295,
+      "top30SampleSize": 30,
+      "interpretation": "PR count and impact correlate at ρ = 0.93 across all 194 eligible engineers but at ρ = 0.33 within the impact top 30; only 1 of the five most prolific engineers make the impact top five, and 4 of the top eight by lines changed sit outside the impact top 15."
+    }
+  },
+  "pendingRanks": [],
+  "engineers": [
+    {
+      "rank": 1,
+      "engineer": {
+        "login": "Gilbert09",
+        "name": "Tom Owers",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/1459269?u=0edde3eeb61b9d9c80cf8e432bae838fee58f179&v=4"
+      },
+      "score": {
+        "total": 71.1,
+        "shipped": 50.0,
+        "leverage": 1.1,
+        "reach": 20.0,
+        "topFivePercent": 100,
+        "componentPercentiles": {
+          "shipped": 100,
+          "leverage": 88,
+          "reach": 100
+        },
+        "componentMath": {
+          "shipped": {
+            "raw": 7426.5625,
+            "cohortMaxRaw": 7426.5625,
+            "max": 50.0
+          },
+          "leverage": {
+            "raw": 171.13,
+            "cohortMaxRaw": 4748.625,
+            "max": 30.0
+          },
+          "reach": {
+            "raw": 53.357286,
+            "cohortMaxRaw": 53.357286,
+            "max": 20.0
+          }
+        }
+      },
+      "why": "Added Hail warehouse source enabling new data analytics on AI agent calls and delivery outcomes. Added 20 substantive reviews, with strongest reach in products/warehouse_sources.",
+      "summary": "Tom Owers ranks #1 through consequential shipping, substantive review leverage, and concentrated reach in products/warehouse_sources.",
+      "substantiveReviewCount": 20,
+      "primaryAreas": [
+        "products/warehouse_sources",
+        "warehouse_sources",
+        "warehouse sources"
+      ],
+      "evidence": {
+        "prs": [
+          {
+            "number": 149714,
+            "title": "feat(data-warehouse): add hail as a warehouse source",
+            "url": "https://github.com/PostHog/posthog/pull/149714",
+            "area": "products/warehouse_sources",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Added Hail warehouse source enabling new data analytics on AI agent calls and delivery outcomes.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 148948,
+            "title": "feat(manus): implement warehouse source",
+            "url": "https://github.com/PostHog/posthog/pull/148948",
+            "area": "products/warehouse_sources",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Implements a new Manus warehouse source enabling data import from Manus API.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 148947,
+            "title": "feat(pocketbase): implement warehouse source",
+            "url": "https://github.com/PostHog/posthog/pull/148947",
+            "area": "products/warehouse_sources",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Introduces PocketBase warehouse source enabling data import for PocketBase users.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 148941,
+            "title": "feat(gemini): implement warehouse source",
+            "url": "https://github.com/PostHog/posthog/pull/148941",
+            "area": "products/warehouse_sources",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Adds Gemini warehouse source enabling Gemini API data querying in data warehouse.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 135419,
+            "title": "feat(data-warehouse): expose warehouse table ids on query_log",
+            "url": "https://github.com/PostHog/posthog/pull/135419",
+            "area": "posthog/clickhouse",
+            "type": "feat",
+            "significance": "medium",
+            "userFacing": false,
+            "reason": "Exposes warehouse table IDs in query logs enabling better warehouse query diagnostics.",
+            "reverted": true,
+            "revertedBy": [
+              138760
+            ],
+            "points": 0.0
+          }
+        ],
+        "reviews": [
+          {
+            "pullRequestNumber": 128450,
+            "pullRequestTitle": "feat(deltalite): add history_upsert for SCD2 history tables",
+            "url": "https://github.com/PostHog/posthog/pull/128450",
+            "state": "CHANGES_REQUESTED",
+            "commentCount": 5,
+            "bodyPresent": true,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.1
+          },
+          {
+            "pullRequestNumber": 116589,
+            "pullRequestTitle": "feat(data-warehouse): add deterministic column masking for sources",
+            "url": "https://github.com/PostHog/posthog/pull/116589",
+            "state": "COMMENTED",
+            "commentCount": 4,
+            "bodyPresent": true,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.1
+          },
+          {
+            "pullRequestNumber": 138750,
+            "pullRequestTitle": "feat(data-warehouse): record egress bytes per destination delivery",
+            "url": "https://github.com/PostHog/posthog/pull/138750",
+            "state": "APPROVED",
+            "commentCount": 3,
+            "bodyPresent": false,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.0
+          }
+        ],
+        "reach": [
+          {
+            "area": "products/warehouse_sources",
+            "prCount": 2847,
+            "sharedCore": false,
+            "dominant": true,
+            "points": 20.0
+          },
+          {
+            "area": "warehouse_sources",
+            "prCount": 193,
+            "sharedCore": false,
+            "dominant": false,
+            "points": 0.0
+          },
+          {
+            "area": "warehouse sources",
+            "prCount": 54,
+            "sharedCore": false,
+            "dominant": false,
+            "points": 0.0
+          },
+          {
+            "area": "products/signals",
+            "prCount": 25,
+            "sharedCore": false,
+            "dominant": false,
+            "points": 0.0
+          },
+          {
+            "area": "products/data_warehouse",
+            "prCount": 83,
+            "sharedCore": false,
+            "dominant": false,
+            "points": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "engineer": {
+        "login": "bill-ph",
+        "name": "Bill Guowei Yang",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/244088850?u=5a668112524c5cc50517403f0a63c95226f9e759&v=4"
+      },
+      "score": {
+        "total": 30.4,
+        "shipped": 0.0,
+        "leverage": 30.0,
+        "reach": 0.4,
+        "topFivePercent": 100,
+        "componentPercentiles": {
+          "shipped": 15,
+          "leverage": 100,
+          "reach": 24
+        },
+        "componentMath": {
+          "shipped": {
+            "raw": 0.2875,
+            "cohortMaxRaw": 7426.5625,
+            "max": 50.0
+          },
+          "leverage": {
+            "raw": 4748.625,
+            "cohortMaxRaw": 4748.625,
+            "max": 30.0
+          },
+          "reach": {
+            "raw": 1.0,
+            "cohortMaxRaw": 53.357286,
+            "max": 20.0
+          }
+        }
+      },
+      "why": "Auto-zooms search matches in lineage graph for user convenience. Added 1,936 substantive reviews, with strongest reach in products/data_modeling.",
+      "summary": "Bill Guowei Yang ranks #2 through consequential shipping, substantive review leverage, and concentrated reach in products/data_modeling.",
+      "substantiveReviewCount": 1936,
+      "primaryAreas": [
+        "products/data_modeling"
+      ],
+      "evidence": {
+        "prs": [
+          {
+            "number": 102925,
+            "title": "feat(managed-warehouse): audit every warehouse lifecycle call",
+            "url": "https://github.com/PostHog/posthog/pull/102925",
+            "area": "products/data_modeling",
+            "type": "feat",
+            "significance": "small",
+            "userFacing": true,
+            "reason": "Auto-zooms search matches in lineage graph for user convenience.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          }
+        ],
+        "reviews": [
+          {
+            "pullRequestNumber": 149714,
+            "pullRequestTitle": "feat(data-warehouse): add hail as a warehouse source",
+            "url": "https://github.com/PostHog/posthog/pull/149714",
+            "state": "APPROVED",
+            "commentCount": 0,
+            "bodyPresent": true,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.0
+          },
+          {
+            "pullRequestNumber": 148948,
+            "pullRequestTitle": "feat(manus): implement warehouse source",
+            "url": "https://github.com/PostHog/posthog/pull/148948",
+            "state": "APPROVED",
+            "commentCount": 0,
+            "bodyPresent": true,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.0
+          },
+          {
+            "pullRequestNumber": 148947,
+            "pullRequestTitle": "feat(pocketbase): implement warehouse source",
+            "url": "https://github.com/PostHog/posthog/pull/148947",
+            "state": "APPROVED",
+            "commentCount": 0,
+            "bodyPresent": true,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.0
+          }
+        ],
+        "reach": [
+          {
+            "area": "products/data_modeling",
+            "prCount": 1,
+            "sharedCore": false,
+            "dominant": true,
+            "points": 0.4
+          }
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "engineer": {
+        "login": "benben",
+        "name": "Benjamin Knofe-Vider",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/124513?u=a9660a5b558178ec0d08882c9220a418814600e6&v=4"
+      },
+      "score": {
+        "total": 24.1,
+        "shipped": 0.1,
+        "leverage": 23.5,
+        "reach": 0.5,
+        "topFivePercent": 100,
+        "componentPercentiles": {
+          "shipped": 43,
+          "leverage": 99,
+          "reach": 38
+        },
+        "componentMath": {
+          "shipped": {
+            "raw": 16.0,
+            "cohortMaxRaw": 7426.5625,
+            "max": 50.0
+          },
+          "leverage": {
+            "raw": 3719.885,
+            "cohortMaxRaw": 4748.625,
+            "max": 30.0
+          },
+          "reach": {
+            "raw": 1.414214,
+            "cohortMaxRaw": 53.357286,
+            "max": 20.0
+          }
+        }
+      },
+      "why": "Fixes SSRF vulnerability narrowing host exemption to prevent unauthorized access of managed warehouse. Added 1,514 substantive reviews, with strongest reach in products/warehouse_sources.",
+      "summary": "Benjamin Knofe-Vider ranks #3 through consequential shipping, substantive review leverage, and concentrated reach in products/warehouse_sources.",
+      "substantiveReviewCount": 1514,
+      "primaryAreas": [
+        "products/warehouse_sources",
+        "products/managed_warehouse",
+        "posthog/api"
+      ],
+      "evidence": {
+        "prs": [
+          {
+            "number": 122358,
+            "title": "fix(warehouse-sources): narrow the managed warehouse host exemption",
+            "url": "https://github.com/PostHog/posthog/pull/122358",
+            "area": "products/warehouse_sources",
+            "type": "fix",
+            "significance": "large",
+            "userFacing": false,
+            "reason": "Fixes SSRF vulnerability narrowing host exemption to prevent unauthorized access of managed warehouse.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 112911,
+            "title": "feat(managed-warehouse): hogtower adapter behind HOGTOWER_API_URL",
+            "url": "https://github.com/PostHog/posthog/pull/112911",
+            "area": "products/managed_warehouse",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": false,
+            "reason": "Adds capability to switch to new hogtower management plane transparently, enabling infrastructure migration.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 145609,
+            "title": "fix(projects): resolve target project organization on RootProjectViewSet",
+            "url": "https://github.com/PostHog/posthog/pull/145609",
+            "area": "posthog/api",
+            "type": "fix",
+            "significance": "medium",
+            "userFacing": false,
+            "reason": "Fixes project API permissions to correctly resolve organization for scoped personal API keys.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 119573,
+            "title": "fix(warehouse): support direct queries through tenant trino hosts",
+            "url": "https://github.com/PostHog/posthog/pull/119573",
+            "area": "products/warehouse_sources",
+            "type": "fix",
+            "significance": "medium",
+            "userFacing": false,
+            "reason": "Fixes PostHog Cloud direct Trino warehouse connections through tenant hosts.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 140329,
+            "title": "feat(warehouse): support direct oauth for gigahog imports",
+            "url": "https://github.com/PostHog/posthog/pull/140329",
+            "area": "products/managed_warehouse",
+            "type": "feat",
+            "significance": "small",
+            "userFacing": false,
+            "reason": "Adds optional direct OAuth to avoid proxy issues during gigahog imports.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          }
+        ],
+        "reviews": [
+          {
+            "pullRequestNumber": 143292,
+            "pullRequestTitle": "feat(r2-data-catalog): implement warehouse source",
+            "url": "https://github.com/PostHog/posthog/pull/143292",
+            "state": "CHANGES_REQUESTED",
+            "commentCount": 0,
+            "bodyPresent": true,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.0
+          },
+          {
+            "pullRequestNumber": 120353,
+            "pullRequestTitle": "feat(data-warehouse): migrate self-managed tables into object storage sources",
+            "url": "https://github.com/PostHog/posthog/pull/120353",
+            "state": "CHANGES_REQUESTED",
+            "commentCount": 0,
+            "bodyPresent": true,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.0
+          },
+          {
+            "pullRequestNumber": 148947,
+            "pullRequestTitle": "feat(pocketbase): implement warehouse source",
+            "url": "https://github.com/PostHog/posthog/pull/148947",
+            "state": "APPROVED",
+            "commentCount": 0,
+            "bodyPresent": true,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.0
+          }
+        ],
+        "reach": [
+          {
+            "area": "products/warehouse_sources",
+            "prCount": 2,
+            "sharedCore": false,
+            "dominant": true,
+            "points": 0.5
+          },
+          {
+            "area": "products/managed_warehouse",
+            "prCount": 4,
+            "sharedCore": false,
+            "dominant": false,
+            "points": 0.0
+          },
+          {
+            "area": "posthog/api",
+            "prCount": 1,
+            "sharedCore": true,
+            "dominant": false,
+            "points": 0.0
+          },
+          {
+            "area": "docs",
+            "prCount": 1,
+            "sharedCore": false,
+            "dominant": false,
+            "points": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "rank": 4,
+      "engineer": {
+        "login": "fuziontech",
+        "name": "James Greenhill",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/391319?u=653d605da3baa9badfc2b1d2783010c4858646a0&v=4"
+      },
+      "score": {
+        "total": 21.7,
+        "shipped": 0.2,
+        "leverage": 20.8,
+        "reach": 0.6,
+        "topFivePercent": 100,
+        "componentPercentiles": {
+          "shipped": 50,
+          "leverage": 99,
+          "reach": 42
+        },
+        "componentMath": {
+          "shipped": {
+            "raw": 32.95,
+            "cohortMaxRaw": 7426.5625,
+            "max": 50.0
+          },
+          "leverage": {
+            "raw": 3296.8475,
+            "cohortMaxRaw": 4748.625,
+            "max": 30.0
+          },
+          "reach": {
+            "raw": 1.732051,
+            "cohortMaxRaw": 53.357286,
+            "max": 20.0
+          }
+        }
+      },
+      "why": "Enables org admins to manage hoglake credentials, improving security and access control. Added 1,091 substantive reviews, with strongest reach in products/data_warehouse.",
+      "summary": "James Greenhill ranks #4 through consequential shipping, substantive review leverage, and concentrated reach in products/data_warehouse.",
+      "substantiveReviewCount": 1091,
+      "primaryAreas": [
+        "products/data_warehouse",
+        ".github",
+        "products/managed_warehouse"
+      ],
+      "evidence": {
+        "prs": [
+          {
+            "number": 128449,
+            "title": "feat(managed-warehouse): let org admins manage hoglake credentials",
+            "url": "https://github.com/PostHog/posthog/pull/128449",
+            "area": "products/data_warehouse",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Enables org admins to manage hoglake credentials, improving security and access control.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 126057,
+            "title": "feat(ci): lint token scopes, PR-head checkouts and required check names",
+            "url": "https://github.com/PostHog/posthog/pull/126057",
+            "area": "tools",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": false,
+            "reason": "Improves CI security and hygiene across multiple workflows with a comprehensive linting feature.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 130674,
+            "title": "feat(managed-warehouse): let members create their own hoglake credentials",
+            "url": "https://github.com/PostHog/posthog/pull/130674",
+            "area": "products/data_warehouse",
+            "type": "feat",
+            "significance": "medium",
+            "userFacing": true,
+            "reason": "Lets members create personal limited hoglake credentials, improving security and access.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 145110,
+            "title": "feat(managed-warehouse): let hogtower pick the new warehouse backend per region",
+            "url": "https://github.com/PostHog/posthog/pull/145110",
+            "area": "products/managed_warehouse",
+            "type": "feat",
+            "significance": "medium",
+            "userFacing": false,
+            "reason": "Enables Hogtower to provision correct warehouse backend by region for onboarding.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 144300,
+            "title": "perf(ci): scan only the changed files in the integration-model ratchet",
+            "url": "https://github.com/PostHog/posthog/pull/144300",
+            "area": ".github",
+            "type": "perf",
+            "significance": "medium",
+            "userFacing": false,
+            "reason": "Significantly speeds up CI by scanning only changed files for integration-model ratchet step.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          }
+        ],
+        "reviews": [
+          {
+            "pullRequestNumber": 148345,
+            "pullRequestTitle": "feat(managed-warehouse): route hoglake-backed imports to gigahog",
+            "url": "https://github.com/PostHog/posthog/pull/148345",
+            "state": "APPROVED",
+            "commentCount": 5,
+            "bodyPresent": true,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.1
+          },
+          {
+            "pullRequestNumber": 148035,
+            "pullRequestTitle": "feat(warehouse): add hosts, security signals, ci and span tables to datadog",
+            "url": "https://github.com/PostHog/posthog/pull/148035",
+            "state": "APPROVED",
+            "commentCount": 4,
+            "bodyPresent": true,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.1
+          },
+          {
+            "pullRequestNumber": 137349,
+            "pullRequestTitle": "feat(managed-warehouse): write data imports to gigahog over rest",
+            "url": "https://github.com/PostHog/posthog/pull/137349",
+            "state": "APPROVED",
+            "commentCount": 4,
+            "bodyPresent": true,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.1
+          }
+        ],
+        "reach": [
+          {
+            "area": "products/data_warehouse",
+            "prCount": 3,
+            "sharedCore": false,
+            "dominant": true,
+            "points": 0.6
+          },
+          {
+            "area": ".github",
+            "prCount": 21,
+            "sharedCore": false,
+            "dominant": false,
+            "points": 0.0
+          },
+          {
+            "area": "products/managed_warehouse",
+            "prCount": 3,
+            "sharedCore": false,
+            "dominant": false,
+            "points": 0.0
+          },
+          {
+            "area": "tools",
+            "prCount": 1,
+            "sharedCore": false,
+            "dominant": false,
+            "points": 0.0
+          },
+          {
+            "area": "ci",
+            "prCount": 3,
+            "sharedCore": false,
+            "dominant": false,
+            "points": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "rank": 5,
+      "engineer": {
+        "login": "haacked",
+        "name": "Phil Haack",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/19977?u=bb26eb16cda45a61a714df8005abe199ac904c5b&v=4"
+      },
+      "score": {
+        "total": 14.9,
+        "shipped": 3.7,
+        "leverage": 7.7,
+        "reach": 3.5,
+        "topFivePercent": 100,
+        "componentPercentiles": {
+          "shipped": 96,
+          "leverage": 98,
+          "reach": 89
+        },
+        "componentMath": {
+          "shipped": {
+            "raw": 554.95,
+            "cohortMaxRaw": 7426.5625,
+            "max": 50.0
+          },
+          "leverage": {
+            "raw": 1214.0475,
+            "cohortMaxRaw": 4748.625,
+            "max": 30.0
+          },
+          "reach": {
+            "raw": 9.270248,
+            "cohortMaxRaw": 53.357286,
+            "max": 20.0
+          }
+        }
+      },
+      "why": "Adds bulk cohort member deletion RPC for large static cohorts, vastly improving performance. Added 292 substantive reviews, with strongest reach in posthog/hogql.",
+      "summary": "Phil Haack ranks #5 through consequential shipping, substantive review leverage, and concentrated reach in posthog/hogql.",
+      "substantiveReviewCount": 292,
+      "primaryAreas": [
+        "posthog/hogql",
+        "products/feature_flags",
+        "posthog/dags"
+      ],
+      "evidence": {
+        "prs": [
+          {
+            "number": 138399,
+            "title": "feat(personhog): delete chosen members from a cohort in one call",
+            "url": "https://github.com/PostHog/posthog/pull/138399",
+            "area": "rust/personhog-replica",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Adds bulk cohort member deletion RPC for large static cohorts, vastly improving performance.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 126076,
+            "title": "fix(flags): decide the flag calls swap by organization mode alone",
+            "url": "https://github.com/PostHog/posthog/pull/126076",
+            "area": "posthog/hogql",
+            "type": "fix",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Made flag calls swap automatic per organization mode, enabling correct queries and removing flag feature flag.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 126045,
+            "title": "feat(flags): read flag calls from both tables in mixed queries",
+            "url": "https://github.com/PostHog/posthog/pull/126045",
+            "area": "posthog/hogql",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Supports reading feature flag calls from multiple tables enabling complex queries.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 124498,
+            "title": "feat(cohorts): allow flag-call criteria that read from flag_evaluations",
+            "url": "https://github.com/PostHog/posthog/pull/124498",
+            "area": "posthog/api",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Allowed cohort criteria on flag calls from flag_evaluations, enabling new feature flag cohort filters.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 124397,
+            "title": "feat(flags): read flag calls from flag_evaluations when a query asks events for them",
+            "url": "https://github.com/PostHog/posthog/pull/124397",
+            "area": "posthog/hogql",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Switches flag call queries to new table, preserving correct flag data without customer action.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          }
+        ],
+        "reviews": [
+          {
+            "pullRequestNumber": 140427,
+            "pullRequestTitle": "fix(data-deletion): run hogql predicates on flag_evaluations directly",
+            "url": "https://github.com/PostHog/posthog/pull/140427",
+            "state": "CHANGES_REQUESTED",
+            "commentCount": 7,
+            "bodyPresent": true,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.1
+          },
+          {
+            "pullRequestNumber": 134867,
+            "pullRequestTitle": "feat(cohorts): turn realtime on and off per cohort",
+            "url": "https://github.com/PostHog/posthog/pull/134867",
+            "state": "APPROVED",
+            "commentCount": 35,
+            "bodyPresent": true,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.1
+          },
+          {
+            "pullRequestNumber": 133627,
+            "pullRequestTitle": "feat(experiments): run an experiment on a feature flag rule",
+            "url": "https://github.com/PostHog/posthog/pull/133627",
+            "state": "APPROVED",
+            "commentCount": 19,
+            "bodyPresent": true,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.1
+          }
+        ],
+        "reach": [
+          {
+            "area": "posthog/hogql",
+            "prCount": 55,
+            "sharedCore": true,
+            "dominant": true,
+            "points": 3.5
+          },
+          {
+            "area": "products/feature_flags",
+            "prCount": 37,
+            "sharedCore": false,
+            "dominant": false,
+            "points": 0.0
+          },
+          {
+            "area": "posthog/dags",
+            "prCount": 19,
+            "sharedCore": true,
+            "dominant": false,
+            "points": 0.0
+          },
+          {
+            "area": "rust/feature-flags",
+            "prCount": 19,
+            "sharedCore": true,
+            "dominant": false,
+            "points": 0.0
+          },
+          {
+            "area": "nodejs/src",
+            "prCount": 13,
+            "sharedCore": true,
+            "dominant": false,
+            "points": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "rank": 6,
+      "engineer": {
+        "login": "webjunkie",
+        "name": "Julian Bez",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/59713?u=7bfc22f91a964d0015731031bccaebdf5bddb754&v=4"
+      },
+      "score": {
+        "total": 13.2,
+        "shipped": 6.0,
+        "leverage": 4.1,
+        "reach": 3.2,
+        "topFivePercent": 0,
+        "componentPercentiles": {
+          "shipped": 99,
+          "leverage": 98,
+          "reach": 86
+        },
+        "componentMath": {
+          "shipped": {
+            "raw": 884.4875,
+            "cohortMaxRaw": 7426.5625,
+            "max": 50.0
+          },
+          "leverage": {
+            "raw": 645.645,
+            "cohortMaxRaw": 4748.625,
+            "max": 30.0
+          },
+          "reach": {
+            "raw": 8.42615,
+            "cohortMaxRaw": 53.357286,
+            "max": 20.0
+          }
+        }
+      },
+      "why": "Implements ledger mode gating, blocking merges based on visual review commit status. Added 268 substantive reviews, with strongest reach in products/review_hog.",
+      "summary": "Julian Bez ranks #6 through consequential shipping, substantive review leverage, and concentrated reach in products/review_hog.",
+      "substantiveReviewCount": 268,
+      "primaryAreas": [
+        "products/review_hog",
+        "products/stamphog",
+        "products/visual_review"
+      ],
+      "evidence": {
+        "prs": [
+          {
+            "number": 139435,
+            "title": "feat(visual-review): add the cutover pieces for ledger mode",
+            "url": "https://github.com/PostHog/posthog/pull/139435",
+            "area": "products/visual_review",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Implements ledger mode gating, blocking merges based on visual review commit status.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 137478,
+            "title": "feat(devex): lend 1Password secrets to a devbox for a limited time",
+            "url": "https://github.com/PostHog/posthog/pull/137478",
+            "area": "tools/devex",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Implements secure 1Password secret lending on devboxes enhancing developer security and workflow.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 137279,
+            "title": "feat(devex): log in to Claude Code on devboxes",
+            "url": "https://github.com/PostHog/posthog/pull/137279",
+            "area": "tools/devex",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Adds per-box Claude Code login improving security and usage visibility for devbox users.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 132031,
+            "title": "feat(replay): move recording deletion into the admin console",
+            "url": "https://github.com/PostHog/posthog/pull/132031",
+            "area": "posthog/admin",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Moves recording deletion into admin console with typed checks and auditing improving security and UX.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 115205,
+            "title": "feat(review_hog): drafts switch, skip-agent-review label, two fixes",
+            "url": "https://github.com/PostHog/posthog/pull/115205",
+            "area": "products/review_hog",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Adds key user setting and fixes review flow bugs affecting review behavior and data presentation.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          }
+        ],
+        "reviews": [
+          {
+            "pullRequestNumber": 124844,
+            "pullRequestTitle": "feat(integrations): add the integrations SDK with three auth types and a model-access ratchet",
+            "url": "https://github.com/PostHog/posthog/pull/124844",
+            "state": "CHANGES_REQUESTED",
+            "commentCount": 0,
+            "bodyPresent": true,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.0
+          },
+          {
+            "pullRequestNumber": 109605,
+            "pullRequestTitle": "feat(user-interviews): remove the user research product",
+            "url": "https://github.com/PostHog/posthog/pull/109605",
+            "state": "CHANGES_REQUESTED",
+            "commentCount": 0,
+            "bodyPresent": true,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.0
+          },
+          {
+            "pullRequestNumber": 108484,
+            "pullRequestTitle": "feat(flags): add dagster job to backfill flag_evaluations from events",
+            "url": "https://github.com/PostHog/posthog/pull/108484",
+            "state": "APPROVED",
+            "commentCount": 1,
+            "bodyPresent": true,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.0
+          }
+        ],
+        "reach": [
+          {
+            "area": "products/review_hog",
+            "prCount": 71,
+            "sharedCore": false,
+            "dominant": true,
+            "points": 3.2
+          },
+          {
+            "area": "products/stamphog",
+            "prCount": 58,
+            "sharedCore": false,
+            "dominant": false,
+            "points": 0.0
+          },
+          {
+            "area": "products/visual_review",
+            "prCount": 46,
+            "sharedCore": false,
+            "dominant": false,
+            "points": 0.0
+          },
+          {
+            "area": "posthog/admin",
+            "prCount": 29,
+            "sharedCore": true,
+            "dominant": false,
+            "points": 0.0
+          },
+          {
+            "area": "products/engineering_analytics",
+            "prCount": 20,
+            "sharedCore": false,
+            "dominant": false,
+            "points": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "rank": 7,
+      "engineer": {
+        "login": "dmarchuk",
+        "name": "Daniel Marchuk",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/8395106?u=ce6952d5848fe3944e00f53998a2583dd5de4d82&v=4"
+      },
+      "score": {
+        "total": 11.7,
+        "shipped": 5.5,
+        "leverage": 0.7,
+        "reach": 5.5,
+        "topFivePercent": 0,
+        "componentPercentiles": {
+          "shipped": 98,
+          "leverage": 79,
+          "reach": 99
+        },
+        "componentMath": {
+          "shipped": {
+            "raw": 816.05,
+            "cohortMaxRaw": 7426.5625,
+            "max": 50.0
+          },
+          "leverage": {
+            "raw": 118.285,
+            "cohortMaxRaw": 4748.625,
+            "max": 30.0
+          },
+          "reach": {
+            "raw": 14.628739,
+            "cohortMaxRaw": 53.357286,
+            "max": 20.0
+          }
+        }
+      },
+      "why": "Fixes email import to preserve key fields, preventing silent send failures for customers. Added 12 substantive reviews, with strongest reach in products/workflows.",
+      "summary": "Daniel Marchuk ranks #7 through consequential shipping, substantive review leverage, and concentrated reach in products/workflows.",
+      "substantiveReviewCount": 12,
+      "primaryAreas": [
+        "products/workflows",
+        "products/messaging",
+        "nodejs/src"
+      ],
+      "evidence": {
+        "prs": [
+          {
+            "number": 141436,
+            "title": "fix(workflows): keep or name every part of an imported customer.io email",
+            "url": "https://github.com/PostHog/posthog/pull/141436",
+            "area": "products/workflows",
+            "type": "fix",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Fixes email import to preserve key fields, preventing silent send failures for customers.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 141167,
+            "title": "feat(workflows): import sendgrid contacts as people and fill list cohorts",
+            "url": "https://github.com/PostHog/posthog/pull/141167",
+            "area": "products/messaging/backend",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Bulk imports SendGrid contacts as people and cohorts, enabling major migration of contacts.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 141155,
+            "title": "feat(workflows): import mailchimp subscribers as people and cohorts",
+            "url": "https://github.com/PostHog/posthog/pull/141155",
+            "area": "products/messaging/backend",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Imports Mailchimp subscribers as people and cohorts, enabling major migration of contacts.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 140113,
+            "title": "feat(workflows): import audiences, templates and campaigns from mailchimp",
+            "url": "https://github.com/PostHog/posthog/pull/140113",
+            "area": "products/messaging",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Adds Mailchimp import for audiences, templates, and campaigns, enabling major migration path.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 138505,
+            "title": "fix(workflows): run contact imports as a temporal workflow",
+            "url": "https://github.com/PostHog/posthog/pull/138505",
+            "area": "products/workflows",
+            "type": "fix",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Migrates contact imports to reliable Temporal workflows, fixing cohort accuracy and import failures.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          }
+        ],
+        "reviews": [
+          {
+            "pullRequestNumber": 114369,
+            "pullRequestTitle": "feat(workflows): suggest onboarding workflows from project events on the empty state",
+            "url": "https://github.com/PostHog/posthog/pull/114369",
+            "state": "APPROVED",
+            "commentCount": 1,
+            "bodyPresent": true,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.0
+          },
+          {
+            "pullRequestNumber": 104519,
+            "pullRequestTitle": "fix(cdp): refuse an input template that reads a global the runtime does not have",
+            "url": "https://github.com/PostHog/posthog/pull/104519",
+            "state": "APPROVED",
+            "commentCount": 2,
+            "bodyPresent": false,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.0
+          },
+          {
+            "pullRequestNumber": 113268,
+            "pullRequestTitle": "feat(workflows): import people from an uploaded list into a cohort",
+            "url": "https://github.com/PostHog/posthog/pull/113268",
+            "state": "COMMENTED",
+            "commentCount": 1,
+            "bodyPresent": true,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.0
+          }
+        ],
+        "reach": [
+          {
+            "area": "products/workflows",
+            "prCount": 214,
+            "sharedCore": false,
+            "dominant": true,
+            "points": 5.5
+          },
+          {
+            "area": "products/messaging",
+            "prCount": 63,
+            "sharedCore": false,
+            "dominant": false,
+            "points": 0.0
+          },
+          {
+            "area": "nodejs/src",
+            "prCount": 61,
+            "sharedCore": true,
+            "dominant": false,
+            "points": 0.0
+          },
+          {
+            "area": "workflows",
+            "prCount": 17,
+            "sharedCore": false,
+            "dominant": false,
+            "points": 0.0
+          },
+          {
+            "area": "products/messaging/backend",
+            "prCount": 5,
+            "sharedCore": false,
+            "dominant": false,
+            "points": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "rank": 8,
+      "engineer": {
+        "login": "Silthus",
+        "name": "Michael Reichenbach",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/755327?u=f90025e6b0bd30834c6fa73e7f36aa10e190d968&v=4"
+      },
+      "score": {
+        "total": 11.1,
+        "shipped": 5.8,
+        "leverage": 0.3,
+        "reach": 5.0,
+        "topFivePercent": 0,
+        "componentPercentiles": {
+          "shipped": 98,
+          "leverage": 61,
+          "reach": 98
+        },
+        "componentMath": {
+          "shipped": {
+            "raw": 862.625,
+            "cohortMaxRaw": 7426.5625,
+            "max": 50.0
+          },
+          "leverage": {
+            "raw": 51.355,
+            "cohortMaxRaw": 4748.625,
+            "max": 30.0
+          },
+          "reach": {
+            "raw": 13.341664,
+            "cohortMaxRaw": 53.357286,
+            "max": 20.0
+          }
+        }
+      },
+      "why": "Enables transactional email test sending from server code, a major new workflow capability. Added 12 substantive reviews, with strongest reach in products/workflows.",
+      "summary": "Michael Reichenbach ranks #8 through consequential shipping, substantive review leverage, and concentrated reach in products/workflows.",
+      "substantiveReviewCount": 12,
+      "primaryAreas": [
+        "products/workflows",
+        "nodejs/src",
+        "products/messaging"
+      ],
+      "evidence": {
+        "prs": [
+          {
+            "number": 146571,
+            "title": "feat(workflows): hand an mcp test send over to server code",
+            "url": "https://github.com/PostHog/posthog/pull/146571",
+            "area": "services/mcp",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Enables transactional email test sending from server code, a major new workflow capability.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 140940,
+            "title": "feat(workflows): count the sessions an email's clicks start",
+            "url": "https://github.com/PostHog/posthog/pull/140940",
+            "area": "products/messaging",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Adds session counts started by email clicks, a significant new user-visible Impact metric.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 139755,
+            "title": "feat(workflows): give new api email steps the editor's default sender",
+            "url": "https://github.com/PostHog/posthog/pull/139755",
+            "area": "products/workflows",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Changes API email steps to use editor’s default sender, fixing email delivery issues.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 139382,
+            "title": "feat(messaging): send a batch of transactional emails in one request",
+            "url": "https://github.com/PostHog/posthog/pull/139382",
+            "area": "products/messaging",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Batches transactional emails to reduce API calls and improve send efficiency broadly.",
+            "reverted": false,
+            "revertedBy": [],
+            "points": 0.0
+          },
+          {
+            "number": 143881,
+            "title": "fix(workflows): keep preferences tokens out of recorded email clicks",
+            "url": "https://github.com/PostHog/posthog/pull/143881",
+            "area": "nodejs/src",
+            "type": "fix",
+            "significance": "medium",
+            "userFacing": true,
+            "reason": "Fixes privacy leak by excluding sensitive tokens from stored email preference click URLs.",
+            "reverted": true,
+            "revertedBy": [
+              146360
+            ],
+            "points": 0.0
+          }
+        ],
+        "reviews": [
+          {
+            "pullRequestNumber": 125535,
+            "pullRequestTitle": "feat(integrations): add an email sender over MCP",
+            "url": "https://github.com/PostHog/posthog/pull/125535",
+            "state": "COMMENTED",
+            "commentCount": 1,
+            "bodyPresent": false,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.0
+          },
+          {
+            "pullRequestNumber": 133711,
+            "pullRequestTitle": "feat(cdp): escalate functions with repeated quarantines and skip disabled functions",
+            "url": "https://github.com/PostHog/posthog/pull/133711",
+            "state": "APPROVED",
+            "commentCount": 3,
+            "bodyPresent": true,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.0
+          },
+          {
+            "pullRequestNumber": 133573,
+            "pullRequestTitle": "feat(cdp): divert a repeatedly crashing kafka batch in enforce mode",
+            "url": "https://github.com/PostHog/posthog/pull/133573",
+            "state": "APPROVED",
+            "commentCount": 3,
+            "bodyPresent": true,
+            "substantive": true,
+            "rubberStamp": false,
+            "points": 0.0
+          }
+        ],
+        "reach": [
+          {
+            "area": "products/workflows",
+            "prCount": 178,
+            "sharedCore": false,
+            "dominant": true,
+            "points": 5.0
+          },
+          {
+            "area": "nodejs/src",
+            "prCount": 114,
+            "sharedCore": true,
+            "dominant": false,
+            "points": 0.0
+          },
+          {
+            "area": "products/messaging",
+            "prCount": 62,
+            "sharedCore": false,
+            "dominant": false,
+            "points": 0.0
+          },
+          {
+            "area": "nodejs/tests",
+            "prCount": 92,
+            "sharedCore": true,
+            "dominant": false,
+            "points": 0.0
+          },
+          {
+            "area": "nodejs/src/cdp",
+            "prCount": 15,
+            "sharedCore": true,
+            "dominant": false,
+            "points": 0.0
+          }
+        ]
+      }
+    }
+  ],
+  "audits": {
+    "leaveOneOut": {
+      "scenariosTested": 19663,
+      "baselineTopFive": [
+        "gilbert09",
+        "bill-ph",
+        "benben",
+        "fuziontech",
+        "haacked"
+      ],
+      "membershipChanged": false,
+      "membershipChangeCount": 0,
+      "orderChangeCount": 0,
+      "examples": []
+    },
+    "revertedPrAudit": {
+      "passed": true,
+      "nonzeroShippedWeightCount": 0
+    }
+  }
+}

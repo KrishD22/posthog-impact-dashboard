@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+node_modules/
+dist/
+*.tsbuildinfo
+
+# GitHub data can be regenerated and may be large.
+data/raw_prs.json
+data/meta.json
+data/labels.json
+data/labels.checkpoint.jsonl
+data/score_audit.json
+.vercel
