@@ -444,7 +444,12 @@ function DetailPanel({
         <div className="section-heading">
           <h3 id="shipped-title">Shipped evidence</h3>
         </div>
-        <div className="table-scroll evidence-scroll shipped-scroll">
+        <div
+          aria-label="Shipped evidence list"
+          className="table-scroll evidence-scroll shipped-scroll"
+          role="region"
+          tabIndex={0}
+        >
           <table className="evidence-table shipped-table">
             <thead>
               <tr>
@@ -475,7 +480,12 @@ function DetailPanel({
           </span>
         </div>
         {reviews.length > 0 ? (
-          <div className="table-scroll evidence-scroll reviews-scroll">
+          <div
+            aria-label="Substantive reviews list"
+            className="table-scroll evidence-scroll reviews-scroll"
+            role="region"
+            tabIndex={0}
+          >
             <table className="evidence-table reviews-table">
               <thead>
                 <tr>

@@ -46,14 +46,21 @@ html,
 body,
 #root {
   width: 100%;
-  height: 100%;
-  min-height: 100%;
   margin: 0;
+}
+
+html {
+  min-height: 100%;
 }
 
 body {
   min-width: 320px;
+  min-height: 100vh;
   background: var(--page);
+}
+
+#root {
+  min-height: 100vh;
 }
 
 button,
@@ -598,8 +605,29 @@ table,
 }
 
 .evidence-scroll {
-  overflow: auto;
+  overflow-x: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   scrollbar-gutter: stable;
+  scrollbar-color: #a8a29e transparent;
+  scrollbar-width: thin;
+  touch-action: pan-x pan-y;
+}
+
+.evidence-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.evidence-scroll::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: #a8a29e;
+  background-clip: padding-box;
+}
+
+.evidence-scroll::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .section-heading {
@@ -924,65 +952,62 @@ table,
 
 @media (min-width: 1001px) {
   body {
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: visible;
   }
 
   .dashboard-shell {
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr) 184px;
-    gap: 12px;
-    height: 100dvh;
-    padding: 14px 24px;
-    overflow: hidden;
+    min-height: 100vh;
+    padding: 32px 24px 48px;
+    overflow: visible;
   }
 
   .dashboard-header {
-    margin-bottom: 0;
+    margin-bottom: 20px;
   }
 
   .date-range {
-    margin-bottom: 2px;
+    margin-bottom: 6px;
   }
 
   .subtitle {
-    margin-top: 3px;
+    margin-top: 7px;
   }
 
   .method-link {
-    margin-top: 14px;
+    margin-top: 21px;
   }
 
   .header-meta {
-    margin-top: 8px;
-    padding-top: 7px;
+    margin-top: 22px;
+    padding-top: 12px;
   }
 
   .agent-scale-callout {
-    margin-top: 6px;
-    padding-top: 6px;
-    padding-bottom: 6px;
+    margin-top: 10px;
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
 
   .dashboard-main {
-    min-height: 0;
     flex-wrap: nowrap;
-    align-items: stretch;
+    align-items: flex-start;
   }
 
   .ranking-panel {
     flex: 0 1 40%;
     max-width: 560px;
-    height: 100%;
-    padding: 10px 14px;
-    overflow: hidden;
+    height: auto;
+    padding: 20px;
+    overflow: visible;
   }
 
   .ranking-panel .panel-heading {
-    margin-bottom: 6px;
+    margin-bottom: 14px;
   }
 
   .ranking-panel .panel-heading p {
-    margin-top: 1px;
+    margin-top: 4px;
   }
 
   .leaderboard-table {
@@ -990,136 +1015,136 @@ table,
   }
 
   .leaderboard-table th {
-    padding-bottom: 4px;
+    padding-bottom: 8px;
   }
 
   .leaderboard-table td {
-    height: auto;
-    padding-top: 5px;
-    padding-bottom: 5px;
+    height: 58px;
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
 
   .outside-ranking {
-    margin-top: 8px;
+    margin-top: 22px;
   }
 
   .outside-ranking h3 {
-    margin-bottom: 3px;
+    margin-bottom: 7px;
   }
 
   .outside-table th,
   .outside-table td {
-    padding-top: 3px;
-    padding-bottom: 3px;
+    padding-top: 7px;
+    padding-bottom: 7px;
   }
 
   .detail-panel {
-    display: flex;
     flex-grow: 1;
-    height: 100%;
+    height: auto;
     width: auto;
-    padding: 14px 16px;
-    overflow: hidden;
-    flex-direction: column;
+    padding: 24px;
+    overflow: visible;
   }
 
   .profile-header {
-    gap: 12px;
-  }
-
-  .profile-meta {
-    gap: 4px;
-  }
-
-  .profile-identity > img {
-    width: 48px;
-    height: 48px;
-  }
-
-  .profile-score strong {
-    font-size: 38px;
-  }
-
-  .profile-summary {
-    margin-top: 6px;
-    line-height: 1.35;
-  }
-
-  .score-breakdown {
-    margin-top: 6px;
-  }
-
-  .breakdown-bar {
-    margin-top: 5px;
-  }
-
-  .component-grid {
-    margin-top: 4px;
-  }
-
-  .component-stat > strong {
-    margin-top: 0;
-    font-size: 18px;
-  }
-
-  .component-stat small {
-    margin-top: 0;
-    line-height: 1.2;
-  }
-
-  .evidence-section {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    margin-top: 8px;
-  }
-
-  .shipped-scroll {
-    max-height: 92px;
-  }
-
-  .reviews-scroll {
-    max-height: 76px;
-  }
-
-  .evidence-table th,
-  .evidence-table td {
-    padding-top: 5px;
-    padding-bottom: 5px;
-  }
-
-  .method-panel {
-    height: 184px;
-    margin-top: 0;
-  }
-
-  .tab-list button {
-    min-height: 34px;
-  }
-
-  .tab-content {
-    height: 149px;
-    padding: 10px 16px;
-    overflow: auto;
-  }
-
-  .activity-comparison {
-    grid-template-columns: minmax(230px, 0.7fr) minmax(560px, 1.3fr);
     gap: 24px;
   }
 
-  .activity-takeaway p {
-    margin-top: 5px;
-    font-size: 13px;
+  .profile-meta {
+    gap: 5px;
+  }
+
+  .profile-identity > img {
+    width: 56px;
+    height: 56px;
+  }
+
+  .profile-score strong {
+    font-size: 44px;
+  }
+
+  .profile-summary {
+    margin-top: 18px;
+    line-height: 1.55;
+  }
+
+  .score-breakdown {
+    margin-top: 26px;
+  }
+
+  .breakdown-bar {
+    margin-top: 10px;
+  }
+
+  .component-grid {
+    margin-top: 13px;
+  }
+
+  .component-stat > strong {
+    margin-top: 6px;
+    font-size: 20px;
+  }
+
+  .component-stat small {
+    margin-top: 2px;
     line-height: 1.4;
+  }
+
+  .evidence-section {
+    display: block;
+    margin-top: 28px;
+  }
+
+  .shipped-scroll {
+    max-height: 320px;
+  }
+
+  .reviews-scroll {
+    max-height: 220px;
+  }
+
+  .evidence-table td {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .evidence-table th {
+    padding-top: 4px;
+    padding-bottom: 7px;
+  }
+
+  .method-panel {
+    height: auto;
+    margin-top: 20px;
+  }
+
+  .tab-list button {
+    min-height: 48px;
+  }
+
+  .tab-content {
+    height: auto;
+    padding: 24px;
+    overflow: visible;
+  }
+
+  .activity-comparison {
+    grid-template-columns: minmax(230px, 0.6fr) minmax(600px, 1.4fr);
+    gap: 38px;
+  }
+
+  .activity-takeaway p {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.55;
   }
 
   .activity-table th,
   .activity-table td,
   .tab-content th,
   .tab-content td {
-    padding-top: 3px;
-    padding-bottom: 3px;
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
 }
 
@@ -1141,6 +1166,14 @@ table,
 
   .activity-takeaway {
     max-width: 680px;
+  }
+
+  .shipped-scroll {
+    max-height: 360px;
+  }
+
+  .reviews-scroll {
+    max-height: 280px;
   }
 }
 
