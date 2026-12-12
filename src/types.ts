@@ -133,6 +133,7 @@ export interface PullRequestEvidence {
   number: number
   title: string
   url: string
+  evidenceKind?: 'pull_request' | 'template_family'
   area: string
   type: string
   significance: 'trivial' | 'small' | 'medium' | 'large'
@@ -144,6 +145,8 @@ export interface PullRequestEvidence {
   familySize?: number
   templateFamily?: boolean
   familyPattern?: string
+  representativeTitle?: string
+  representativeRawPoints?: number
 }
 
 export interface ReviewEvidence {

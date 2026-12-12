@@ -720,6 +720,87 @@ def featured_pr_order(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return ordered
 
 
+def template_family_evidence_title(pattern: str) -> str:
+    if "warehouse source" in pattern.casefold():
+        return "Warehouse source integrations"
+    cleaned = re.sub(
+        r"^(?:feat|fix|chore|refactor|docs|test|perf|build|ci)\s+",
+        "",
+        pattern,
+        flags=re.IGNORECASE,
+    )
+    cleaned = re.sub(r"\s+agent\s+template$", "", cleaned, flags=re.IGNORECASE)
+    return cleaned.replace("_", " ").strip().capitalize() or "Templated changes"
+
+
+def collapsed_pr_evidence(
+    items: list[dict[str, Any]],
+    component_score: float,
+    total_raw: float,
+) -> list[dict[str, Any]]:
+    grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for item in items:
+        grouped[str(item["_familyKey"])].append(item)
+
+    family_rows: list[dict[str, Any]] = []
+    individual_rows: list[dict[str, Any]] = []
+    for family_items in grouped.values():
+        if len(family_items) == 1:
+            row = dict(family_items[0])
+            row["evidenceKind"] = "pull_request"
+            individual_rows.append(row)
+            continue
+
+        representative = max(
+            family_items,
+            key=lambda item: (float(item["_rawPoints"]), int(item["number"])),
+        )
+        family_raw = family_adjusted_value(
+            float(item["_rawPoints"]) for item in family_items
+        )
+        row = dict(representative)
+        row["evidenceKind"] = "template_family"
+        row["title"] = template_family_evidence_title(
+            str(representative["familyPattern"])
+        )
+        row["representativeTitle"] = str(representative["title"])
+        row["representativeRawPoints"] = round(
+            float(representative["_rawPoints"]), 2
+        )
+        row["reason"] = (
+            f"{len(family_items):,}-PR template family, counted with "
+            "diminishing returns."
+        )
+        row["_rawPoints"] = family_raw
+        row["rawPoints"] = round(family_raw, 2)
+        row["points"] = (
+            round(component_score * family_raw / total_raw, 1)
+            if total_raw > 0
+            else 0.0
+        )
+        row["reverted"] = False
+        family_rows.append(row)
+
+    family_rows.sort(
+        key=lambda item: (-float(item["_rawPoints"]), -int(item["familySize"]))
+    )
+    individual_rows = featured_pr_order(individual_rows)[:5]
+
+    # Lead with the largest repeated family, then show individual work immediately.
+    # Remaining families stay available below those rows in the scrollable evidence list.
+    ordered = (
+        family_rows[:1] + individual_rows + family_rows[1:]
+        if family_rows
+        else individual_rows
+    )
+    for item in ordered:
+        item["rawPoints"] = round(float(item["_rawPoints"]), 2)
+        for key in list(item):
+            if key.startswith("_"):
+                item.pop(key, None)
+    return ordered
+
+
 def sensitivity_top_five(
     records: dict[str, dict[str, Any]],
     *,
@@ -1325,6 +1406,11 @@ def build_dashboard_data(
         allocate_points(record["prs"], shipped_score, record["shippedRaw"])
         allocate_points(record["reviews"], leverage_score, record["leverageRaw"])
         ordered_prs = featured_pr_order(record["prs"])
+        evidence_prs = collapsed_pr_evidence(
+            record["prs"],
+            shipped_score,
+            float(record["shippedRaw"]),
+        )
         ordered_reviews = sorted(
             record["reviews"],
             key=lambda item: (
@@ -1435,7 +1521,7 @@ def build_dashboard_data(
                     item["area"] for item in area_evidence[:3]
                 ],
                 "evidence": {
-                    "prs": ordered_prs[:5],
+                    "prs": evidence_prs,
                     "reviews": ordered_reviews[:3],
                     "reach": area_evidence[:5],
                 },

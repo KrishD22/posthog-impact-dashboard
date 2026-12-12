@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-12T03:14:40Z",
+  "generatedAt": "2026-12-12T03:25:01Z",
   "dataStatus": {
     "kind": "computed",
     "label": "Computed from complete classification",
@@ -418,74 +418,99 @@
         "prs": [
           {
             "number": 149714,
-            "title": "feat(data-warehouse): add hail as a warehouse source",
+            "title": "Warehouse source integrations",
             "url": "https://github.com/PostHog/posthog/pull/149714",
             "area": "products/warehouse_sources",
             "type": "feat",
             "significance": "large",
             "userFacing": true,
-            "reason": "Added Hail warehouse source enabling new data analytics on AI agent calls and delivery outcomes.",
+            "reason": "1,626-PR template family, counted with diminishing returns.",
             "reverted": false,
             "revertedBy": [],
             "familySize": 1626,
             "familyScoredSize": 1626,
             "templateFamily": true,
             "familyPattern": "feat warehouse source agent template",
-            "points": 0.2,
-            "rawPoints": 5.75
+            "points": 7.2,
+            "evidenceKind": "template_family",
+            "representativeTitle": "feat(data-warehouse): add hail as a warehouse source",
+            "representativeRawPoints": 5.75,
+            "rawPoints": 237.54
           },
           {
-            "number": 148948,
-            "title": "feat(manus): implement warehouse source",
-            "url": "https://github.com/PostHog/posthog/pull/148948",
-            "area": "products/warehouse_sources",
+            "number": 134480,
+            "title": "feat(data-warehouse): add more security scanners as self-driving inbox sources",
+            "url": "https://github.com/PostHog/posthog/pull/134480",
+            "area": "products/signals",
             "type": "feat",
             "significance": "large",
             "userFacing": true,
-            "reason": "Implements a new Manus warehouse source enabling data import from Manus API.",
+            "reason": "Adds 11 new security scanner sources, expanding security signal capabilities significantly.",
             "reverted": false,
             "revertedBy": [],
-            "familySize": 34,
-            "familyScoredSize": 34,
-            "templateFamily": true,
-            "familyPattern": "implement warehouse source integration",
+            "familySize": 1,
+            "familyScoredSize": 1,
+            "templateFamily": false,
+            "familyPattern": "add more security scanners as self-driving inbox sources",
             "points": 0.2,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
-            "number": 148947,
-            "title": "feat(pocketbase): implement warehouse source",
-            "url": "https://github.com/PostHog/posthog/pull/148947",
-            "area": "products/warehouse_sources",
+            "number": 121345,
+            "title": "feat(data-warehouse): add survey tools as self-driving inbox sources",
+            "url": "https://github.com/PostHog/posthog/pull/121345",
+            "area": "products/signals",
             "type": "feat",
             "significance": "large",
             "userFacing": true,
-            "reason": "Introduces PocketBase warehouse source enabling data import for PocketBase users.",
+            "reason": "Adds new self-driving inbox sources enabling broader user feedback integration.",
             "reverted": false,
             "revertedBy": [],
-            "familySize": 34,
-            "familyScoredSize": 34,
-            "templateFamily": true,
-            "familyPattern": "implement warehouse source integration",
+            "familySize": 1,
+            "familyScoredSize": 1,
+            "templateFamily": false,
+            "familyPattern": "add survey tools as self-driving inbox sources",
             "points": 0.2,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
-            "number": 148941,
-            "title": "feat(gemini): implement warehouse source",
-            "url": "https://github.com/PostHog/posthog/pull/148941",
-            "area": "products/warehouse_sources",
+            "number": 121344,
+            "title": "feat(data-warehouse): add more work trackers as self-driving inbox sources",
+            "url": "https://github.com/PostHog/posthog/pull/121344",
+            "area": "products/signals",
             "type": "feat",
             "significance": "large",
             "userFacing": true,
-            "reason": "Adds Gemini warehouse source enabling Gemini API data querying in data warehouse.",
+            "reason": "Enables new work tracking sources as Inbox signals extending core product capabilities broadly.",
             "reverted": false,
             "revertedBy": [],
-            "familySize": 34,
-            "familyScoredSize": 34,
-            "templateFamily": true,
-            "familyPattern": "implement warehouse source integration",
+            "familySize": 1,
+            "familyScoredSize": 1,
+            "templateFamily": false,
+            "familyPattern": "add more work trackers as self-driving inbox sources",
             "points": 0.2,
+            "evidenceKind": "pull_request",
+            "rawPoints": 5.75
+          },
+          {
+            "number": 121343,
+            "title": "feat(data-warehouse): add more error and code review tools as self-driving inbox sources",
+            "url": "https://github.com/PostHog/posthog/pull/121343",
+            "area": "products/signals",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "Adds multiple new error and code review data sources to self-driving inbox signals, broad feature expansion.",
+            "reverted": false,
+            "revertedBy": [],
+            "familySize": 1,
+            "familyScoredSize": 1,
+            "templateFamily": false,
+            "familyPattern": "add more error and code review tools as self-driving inbox sources",
+            "points": 0.2,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -506,7 +531,281 @@
             "templateFamily": false,
             "familyPattern": "expose warehouse table ids on query_log",
             "points": 0.0,
+            "evidenceKind": "pull_request",
             "rawPoints": 0.0
+          },
+          {
+            "number": 112479,
+            "title": "Warehouse source integrations",
+            "url": "https://github.com/PostHog/posthog/pull/112479",
+            "area": "products/warehouse_sources",
+            "type": "fix",
+            "significance": "large",
+            "userFacing": false,
+            "reason": "933-PR template family, counted with diminishing returns.",
+            "reverted": false,
+            "revertedBy": [],
+            "familySize": 933,
+            "familyScoredSize": 932,
+            "templateFamily": true,
+            "familyPattern": "fix warehouse source agent template",
+            "points": 4.8,
+            "evidenceKind": "template_family",
+            "representativeTitle": "fix(data-warehouse): stop sync queue outages disabling source schemas",
+            "representativeRawPoints": 5.0,
+            "rawPoints": 157.56
+          },
+          {
+            "number": 141122,
+            "title": "Warehouse source integrations",
+            "url": "https://github.com/PostHog/posthog/pull/141122",
+            "area": "products/warehouse_sources",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "338-PR template family, counted with diminishing returns.",
+            "reverted": false,
+            "revertedBy": [],
+            "familySize": 338,
+            "familyScoredSize": 338,
+            "templateFamily": true,
+            "familyPattern": "add warehouse source integration",
+            "points": 3.4,
+            "evidenceKind": "template_family",
+            "representativeTitle": "feat(holded): add 4 missing tables to the Holded source",
+            "representativeRawPoints": 5.75,
+            "rawPoints": 111.31
+          },
+          {
+            "number": 148948,
+            "title": "Warehouse source integrations",
+            "url": "https://github.com/PostHog/posthog/pull/148948",
+            "area": "products/warehouse_sources",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "34-PR template family, counted with diminishing returns.",
+            "reverted": false,
+            "revertedBy": [],
+            "familySize": 34,
+            "familyScoredSize": 34,
+            "templateFamily": true,
+            "familyPattern": "implement warehouse source integration",
+            "points": 1.2,
+            "evidenceKind": "template_family",
+            "representativeTitle": "feat(manus): implement warehouse source",
+            "representativeRawPoints": 5.75,
+            "rawPoints": 38.78
+          },
+          {
+            "number": 140512,
+            "title": "Warehouse source integrations",
+            "url": "https://github.com/PostHog/posthog/pull/140512",
+            "area": "products/data_warehouse",
+            "type": "fix",
+            "significance": "medium",
+            "userFacing": true,
+            "reason": "59-PR template family, counted with diminishing returns.",
+            "reverted": false,
+            "revertedBy": [],
+            "familySize": 59,
+            "familyScoredSize": 59,
+            "templateFamily": true,
+            "familyPattern": "fix warehouse source agent template",
+            "points": 0.8,
+            "evidenceKind": "template_family",
+            "representativeTitle": "fix(data-warehouse): ask for sync frequency when bulk-enabling migrated tables",
+            "representativeRawPoints": 2.88,
+            "rawPoints": 24.77
+          },
+          {
+            "number": 106874,
+            "title": "Warehouse source integrations",
+            "url": "https://github.com/PostHog/posthog/pull/106874",
+            "area": "products/warehouse_sources",
+            "type": "chore",
+            "significance": "medium",
+            "userFacing": false,
+            "reason": "85-PR template family, counted with diminishing returns.",
+            "reverted": false,
+            "revertedBy": [],
+            "familySize": 85,
+            "familyScoredSize": 44,
+            "templateFamily": true,
+            "familyPattern": "chore warehouse source agent template",
+            "points": 0.6,
+            "evidenceKind": "template_family",
+            "representativeTitle": "chore(data-warehouse): remove the deltalite write rollout flag",
+            "representativeRawPoints": 2.5,
+            "rawPoints": 18.89
+          },
+          {
+            "number": 110610,
+            "title": "Warehouse source integrations",
+            "url": "https://github.com/PostHog/posthog/pull/110610",
+            "area": "products/warehouse_sources_queue",
+            "type": "fix",
+            "significance": "large",
+            "userFacing": false,
+            "reason": "5-PR template family, counted with diminishing returns.",
+            "reverted": false,
+            "revertedBy": [],
+            "familySize": 5,
+            "familyScoredSize": 5,
+            "templateFamily": true,
+            "familyPattern": "fix warehouse source agent template",
+            "points": 0.5,
+            "evidenceKind": "template_family",
+            "representativeTitle": "fix(data-warehouse): keep the v3 batch claim fast under planner drift",
+            "representativeRawPoints": 5.0,
+            "rawPoints": 15.0
+          },
+          {
+            "number": 121338,
+            "title": "Add more support tools as self-driving inbox sources",
+            "url": "https://github.com/PostHog/posthog/pull/121338",
+            "area": "products/signals",
+            "type": "feat",
+            "significance": "large",
+            "userFacing": true,
+            "reason": "2-PR template family, counted with diminishing returns.",
+            "reverted": false,
+            "revertedBy": [],
+            "familySize": 2,
+            "familyScoredSize": 2,
+            "templateFamily": true,
+            "familyPattern": "add more support tools as self-driving inbox sources",
+            "points": 0.3,
+            "evidenceKind": "template_family",
+            "representativeTitle": "feat(data-warehouse): add more support tools as self-driving inbox sources",
+            "representativeRawPoints": 5.75,
+            "rawPoints": 11.5
+          },
+          {
+            "number": 149594,
+            "title": "Warehouse source integrations",
+            "url": "https://github.com/PostHog/posthog/pull/149594",
+            "area": "products/data_warehouse",
+            "type": "feat",
+            "significance": "medium",
+            "userFacing": true,
+            "reason": "8-PR template family, counted with diminishing returns.",
+            "reverted": false,
+            "revertedBy": [],
+            "familySize": 8,
+            "familyScoredSize": 8,
+            "templateFamily": true,
+            "familyPattern": "feat warehouse source agent template",
+            "points": 0.3,
+            "evidenceKind": "template_family",
+            "representativeTitle": "feat(warehouse-sources): warn when a resync cannot restore older history",
+            "representativeRawPoints": 2.88,
+            "rawPoints": 10.48
+          },
+          {
+            "number": 114397,
+            "title": "Warehouse source integrations",
+            "url": "https://github.com/PostHog/posthog/pull/114397",
+            "area": "products/data_warehouse",
+            "type": "feat",
+            "significance": "medium",
+            "userFacing": true,
+            "reason": "2-PR template family, counted with diminishing returns.",
+            "reverted": false,
+            "revertedBy": [],
+            "familySize": 2,
+            "familyScoredSize": 2,
+            "templateFamily": true,
+            "familyPattern": "add warehouse source integration",
+            "points": 0.2,
+            "evidenceKind": "template_family",
+            "representativeTitle": "feat(data-warehouse): add sync alerts to the sources page and source tabs",
+            "representativeRawPoints": 2.88,
+            "rawPoints": 5.75
+          },
+          {
+            "number": 145588,
+            "title": "Warehouse source integrations",
+            "url": "https://github.com/PostHog/posthog/pull/145588",
+            "area": "products/warehouse_sources_queue",
+            "type": "feat",
+            "significance": "medium",
+            "userFacing": false,
+            "reason": "2-PR template family, counted with diminishing returns.",
+            "reverted": false,
+            "revertedBy": [],
+            "familySize": 2,
+            "familyScoredSize": 2,
+            "templateFamily": true,
+            "familyPattern": "add warehouse source integration",
+            "points": 0.2,
+            "evidenceKind": "template_family",
+            "representativeTitle": "feat(data-warehouse): add a BRIN index on sourcebatchstatus created_at",
+            "representativeRawPoints": 2.5,
+            "rawPoints": 5.0
+          },
+          {
+            "number": 116088,
+            "title": "Warehouse source integrations",
+            "url": "https://github.com/PostHog/posthog/pull/116088",
+            "area": "products/warehouse_sources_queue",
+            "type": "feat",
+            "significance": "medium",
+            "userFacing": false,
+            "reason": "2-PR template family, counted with diminishing returns.",
+            "reverted": false,
+            "revertedBy": [],
+            "familySize": 2,
+            "familyScoredSize": 2,
+            "templateFamily": true,
+            "familyPattern": "feat warehouse source agent template",
+            "points": 0.2,
+            "evidenceKind": "template_family",
+            "representativeTitle": "feat(data-warehouse): add overlap policies to the queue scheduler",
+            "representativeRawPoints": 2.5,
+            "rawPoints": 5.0
+          },
+          {
+            "number": 128937,
+            "title": "Warehouse source integrations",
+            "url": "https://github.com/PostHog/posthog/pull/128937",
+            "area": "products/warehouse_sources",
+            "type": "feat",
+            "significance": "small",
+            "userFacing": true,
+            "reason": "16-PR template family, counted with diminishing returns.",
+            "reverted": false,
+            "revertedBy": [],
+            "familySize": 16,
+            "familyScoredSize": 14,
+            "templateFamily": true,
+            "familyPattern": "scaffold warehouse source integration",
+            "points": 0.0,
+            "evidenceKind": "template_family",
+            "representativeTitle": "feat(data-warehouse): scaffold 1 newly-requested source",
+            "representativeRawPoints": 0.29,
+            "rawPoints": 1.32
+          },
+          {
+            "number": 108410,
+            "title": "Adopt deltalite <n>.<n>.<n>",
+            "url": "https://github.com/PostHog/posthog/pull/108410",
+            "area": "(root)",
+            "type": "chore",
+            "significance": "small",
+            "userFacing": false,
+            "reason": "4-PR template family, counted with diminishing returns.",
+            "reverted": false,
+            "revertedBy": [],
+            "familySize": 4,
+            "familyScoredSize": 2,
+            "templateFamily": true,
+            "familyPattern": "adopt deltalite <n>.<n>.<n>",
+            "points": 0.0,
+            "evidenceKind": "template_family",
+            "representativeTitle": "chore(data-warehouse): adopt deltalite 0.1.9",
+            "representativeRawPoints": 0.25,
+            "rawPoints": 0.5
           }
         ],
         "reviews": [
@@ -663,6 +962,7 @@
             "templateFamily": false,
             "familyPattern": "delete chosen members from a cohort in one call",
             "points": 0.4,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -681,6 +981,7 @@
             "templateFamily": false,
             "familyPattern": "decide the flag calls swap by organization mode alone",
             "points": 0.4,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -699,6 +1000,7 @@
             "templateFamily": false,
             "familyPattern": "read flag calls from both tables in mixed queries",
             "points": 0.4,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -717,6 +1019,7 @@
             "templateFamily": false,
             "familyPattern": "allow flag-call criteria that read from flag_evaluations",
             "points": 0.4,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -735,6 +1038,7 @@
             "templateFamily": false,
             "familyPattern": "read flag calls from flag_evaluations when a query asks events for them",
             "points": 0.4,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           }
         ],
@@ -877,6 +1181,27 @@
       "evidence": {
         "prs": [
           {
+            "number": 111715,
+            "title": "Warehouse source integrations",
+            "url": "https://github.com/PostHog/posthog/pull/111715",
+            "area": "products/warehouse_sources",
+            "type": "fix",
+            "significance": "medium",
+            "userFacing": true,
+            "reason": "3-PR template family, counted with diminishing returns.",
+            "reverted": false,
+            "revertedBy": [],
+            "familySize": 3,
+            "familyScoredSize": 3,
+            "templateFamily": true,
+            "familyPattern": "fix warehouse source agent template",
+            "points": 0.4,
+            "evidenceKind": "template_family",
+            "representativeTitle": "fix(warehouse-sources): sync startup_failure github workflow runs",
+            "representativeRawPoints": 2.88,
+            "rawPoints": 6.94
+          },
+          {
             "number": 139435,
             "title": "feat(visual-review): add the cutover pieces for ledger mode",
             "url": "https://github.com/PostHog/posthog/pull/139435",
@@ -892,6 +1217,7 @@
             "templateFamily": false,
             "familyPattern": "add the cutover pieces for ledger mode",
             "points": 0.3,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -910,6 +1236,7 @@
             "templateFamily": false,
             "familyPattern": "lend 1password secrets to a devbox for a limited time",
             "points": 0.3,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -928,6 +1255,7 @@
             "templateFamily": false,
             "familyPattern": "log in to claude code on devboxes",
             "points": 0.3,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -946,6 +1274,7 @@
             "templateFamily": false,
             "familyPattern": "move recording deletion into the admin console",
             "points": 0.3,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -964,7 +1293,29 @@
             "templateFamily": false,
             "familyPattern": "drafts switch, skip-agent-review label, two fixes",
             "points": 0.3,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
+          },
+          {
+            "number": 140201,
+            "title": "Catch up hoglint ledger with master",
+            "url": "https://github.com/PostHog/posthog/pull/140201",
+            "area": "(root)",
+            "type": "chore",
+            "significance": "trivial",
+            "userFacing": false,
+            "reason": "3-PR template family, counted with diminishing returns.",
+            "reverted": false,
+            "revertedBy": [],
+            "familySize": 3,
+            "familyScoredSize": 0,
+            "templateFamily": true,
+            "familyPattern": "catch up hoglint ledger with master",
+            "points": 0.0,
+            "evidenceKind": "template_family",
+            "representativeTitle": "chore(devex): catch up hoglint ledger with master",
+            "representativeRawPoints": 0.0,
+            "rawPoints": 0.0
           }
         ],
         "reviews": [
@@ -1121,6 +1472,7 @@
             "templateFamily": false,
             "familyPattern": "export recordings matched by a saved filter",
             "points": 0.5,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -1139,6 +1491,7 @@
             "templateFamily": false,
             "familyPattern": "store narrow observation ranks and build highlight feed windows",
             "points": 0.5,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -1157,6 +1510,7 @@
             "templateFamily": false,
             "familyPattern": "rank highlights on embeddings only and retire the old rankers",
             "points": 0.5,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -1175,6 +1529,7 @@
             "templateFamily": false,
             "familyPattern": "rank what to watch from observation embeddings",
             "points": 0.5,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -1193,6 +1548,7 @@
             "templateFamily": false,
             "familyPattern": "add free-only scanners that stop at the orgs free credits",
             "points": 0.5,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           }
         ],
@@ -1350,6 +1706,7 @@
             "templateFamily": false,
             "familyPattern": "render user settings in quill and add flag-on stories",
             "points": 0.4,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -1368,6 +1725,7 @@
             "templateFamily": false,
             "familyPattern": "render analytics, replay and ops settings in quill",
             "points": 0.4,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -1386,6 +1744,7 @@
             "templateFamily": false,
             "familyPattern": "confine /api/users/@me to the credentials organizations",
             "points": 0.4,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -1404,6 +1763,7 @@
             "templateFamily": false,
             "familyPattern": "serve the cli tool catalog from the posthog app",
             "points": 0.4,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -1422,6 +1782,7 @@
             "templateFamily": false,
             "familyPattern": "device grant for cimd clients, with its approval page",
             "points": 0.4,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           }
         ],
@@ -1564,6 +1925,27 @@
       "evidence": {
         "prs": [
           {
+            "number": 111781,
+            "title": "Warehouse source integrations",
+            "url": "https://github.com/PostHog/posthog/pull/111781",
+            "area": "frontend/src/scenes/data-warehouse",
+            "type": "fix",
+            "significance": "medium",
+            "userFacing": true,
+            "reason": "3-PR template family, counted with diminishing returns.",
+            "reverted": false,
+            "revertedBy": [],
+            "familySize": 3,
+            "familyScoredSize": 3,
+            "templateFamily": true,
+            "familyPattern": "fix warehouse source agent template",
+            "points": 0.6,
+            "evidenceKind": "template_family",
+            "representativeTitle": "fix(data-warehouse): correct bi chart breakdowns and date bounds",
+            "representativeRawPoints": 2.88,
+            "rawPoints": 6.94
+          },
+          {
             "number": 142963,
             "title": "feat(notebooks): run private app calculations on demand",
             "url": "https://github.com/PostHog/posthog/pull/142963",
@@ -1579,6 +1961,7 @@
             "templateFamily": false,
             "familyPattern": "run private app calculations on demand",
             "points": 0.5,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -1597,6 +1980,7 @@
             "templateFamily": false,
             "familyPattern": "preview draft apps with isolated viewer inputs",
             "points": 0.5,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -1615,6 +1999,7 @@
             "templateFamily": false,
             "familyPattern": "build a feature launch review app from project data",
             "points": 0.5,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -1633,6 +2018,7 @@
             "templateFamily": false,
             "familyPattern": "save sql results as warehouse tables and cohorts",
             "points": 0.5,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -1653,7 +2039,50 @@
             "templateFamily": false,
             "familyPattern": "add neovim as a downloadable tool",
             "points": 0.0,
+            "evidenceKind": "pull_request",
             "rawPoints": 0.0
+          },
+          {
+            "number": 111027,
+            "title": "Warehouse source integrations",
+            "url": "https://github.com/PostHog/posthog/pull/111027",
+            "area": "frontend/src/scenes/data-warehouse",
+            "type": "feat",
+            "significance": "medium",
+            "userFacing": true,
+            "reason": "2-PR template family, counted with diminishing returns.",
+            "reverted": false,
+            "revertedBy": [],
+            "familySize": 2,
+            "familyScoredSize": 2,
+            "templateFamily": true,
+            "familyPattern": "feat warehouse source agent template",
+            "points": 0.5,
+            "evidenceKind": "template_family",
+            "representativeTitle": "feat(sql-editor): add compact worksheet filters and ranges",
+            "representativeRawPoints": 2.88,
+            "rawPoints": 5.75
+          },
+          {
+            "number": 111178,
+            "title": "Warehouse source integrations",
+            "url": "https://github.com/PostHog/posthog/pull/111178",
+            "area": "products/data_warehouse",
+            "type": "feat",
+            "significance": "medium",
+            "userFacing": true,
+            "reason": "2-PR template family, counted with diminishing returns.",
+            "reverted": false,
+            "revertedBy": [],
+            "familySize": 2,
+            "familyScoredSize": 2,
+            "templateFamily": true,
+            "familyPattern": "feat warehouse source agent template",
+            "points": 0.5,
+            "evidenceKind": "template_family",
+            "representativeTitle": "feat(sql-editor): browse nested BI connections",
+            "representativeRawPoints": 2.88,
+            "rawPoints": 5.75
           }
         ],
         "reviews": [
@@ -1795,6 +2224,27 @@
       "evidence": {
         "prs": [
           {
+            "number": 122768,
+            "title": "Warehouse source integrations",
+            "url": "https://github.com/PostHog/posthog/pull/122768",
+            "area": "frontend/src/scenes/data-warehouse",
+            "type": "feat",
+            "significance": "medium",
+            "userFacing": true,
+            "reason": "3-PR template family, counted with diminishing returns.",
+            "reverted": false,
+            "revertedBy": [],
+            "familySize": 3,
+            "familyScoredSize": 3,
+            "templateFamily": true,
+            "familyPattern": "feat warehouse source agent template",
+            "points": 0.7,
+            "evidenceKind": "template_family",
+            "representativeTitle": "feat(data-catalog): approve on create from the sql editor and insights",
+            "representativeRawPoints": 2.88,
+            "rawPoints": 6.94
+          },
+          {
             "number": 128505,
             "title": "feat(data-catalog): quill lineage, usage and suggestion dialogs",
             "url": "https://github.com/PostHog/posthog/pull/128505",
@@ -1810,6 +2260,7 @@
             "templateFamily": false,
             "familyPattern": "quill lineage, usage and suggestion dialogs",
             "points": 0.6,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -1828,6 +2279,7 @@
             "templateFamily": false,
             "familyPattern": "list every table and view in one quill list",
             "points": 0.6,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -1846,6 +2298,7 @@
             "templateFamily": false,
             "familyPattern": "fold models into one data catalog on the quill path",
             "points": 0.6,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -1864,6 +2317,7 @@
             "templateFamily": false,
             "familyPattern": "make the models overview a triage list",
             "points": 0.6,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -1882,7 +2336,71 @@
             "templateFamily": false,
             "familyPattern": "create metrics on one page with the definition inline",
             "points": 0.6,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
+          },
+          {
+            "number": 137357,
+            "title": "Warehouse source integrations",
+            "url": "https://github.com/PostHog/posthog/pull/137357",
+            "area": "products/data_warehouse",
+            "type": "fix",
+            "significance": "medium",
+            "userFacing": false,
+            "reason": "2-PR template family, counted with diminishing returns.",
+            "reverted": false,
+            "revertedBy": [],
+            "familySize": 2,
+            "familyScoredSize": 2,
+            "templateFamily": true,
+            "familyPattern": "fix warehouse source agent template",
+            "points": 0.5,
+            "evidenceKind": "template_family",
+            "representativeTitle": "fix(data-warehouse): read only the newest run per view in the saved query list",
+            "representativeRawPoints": 2.5,
+            "rawPoints": 5.0
+          },
+          {
+            "number": 137927,
+            "title": "Warehouse source integrations",
+            "url": "https://github.com/PostHog/posthog/pull/137927",
+            "area": "products/warehouse_suggestions",
+            "type": "feat",
+            "significance": "small",
+            "userFacing": true,
+            "reason": "4-PR template family, counted with diminishing returns.",
+            "reverted": false,
+            "revertedBy": [],
+            "familySize": 4,
+            "familyScoredSize": 4,
+            "templateFamily": true,
+            "familyPattern": "feat warehouse source agent template",
+            "points": 0.1,
+            "evidenceKind": "template_family",
+            "representativeTitle": "feat(warehouse-suggestions): split today rows by assignee",
+            "representativeRawPoints": 0.29,
+            "rawPoints": 0.79
+          },
+          {
+            "number": 130190,
+            "title": "Warehouse source integrations",
+            "url": "https://github.com/PostHog/posthog/pull/130190",
+            "area": "products/warehouse_suggestions",
+            "type": "fix",
+            "significance": "small",
+            "userFacing": false,
+            "reason": "2-PR template family, counted with diminishing returns.",
+            "reverted": false,
+            "revertedBy": [],
+            "familySize": 2,
+            "familyScoredSize": 2,
+            "templateFamily": true,
+            "familyPattern": "fix warehouse source agent template",
+            "points": 0.0,
+            "evidenceKind": "template_family",
+            "representativeTitle": "fix(warehouse-suggestions): stop reporting customer view sql errors",
+            "representativeRawPoints": 0.25,
+            "rawPoints": 0.5
           }
         ],
         "reviews": [
@@ -2039,6 +2557,7 @@
             "templateFamily": false,
             "familyPattern": "hand firing groups over when an edit moves incident managers",
             "points": 0.3,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -2057,6 +2576,7 @@
             "templateFamily": false,
             "familyPattern": "serve max alert search from the alerts platform",
             "points": 0.3,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -2075,6 +2595,7 @@
             "templateFamily": false,
             "familyPattern": "list metrics alerts in an alerts tab",
             "points": 0.3,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -2093,6 +2614,7 @@
             "templateFamily": false,
             "familyPattern": "create native insight alerts behind a per-team flag",
             "points": 0.3,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           },
           {
@@ -2111,6 +2633,7 @@
             "templateFamily": false,
             "familyPattern": "serve alert list history, snooze and reset on the platform api",
             "points": 0.3,
+            "evidenceKind": "pull_request",
             "rawPoints": 5.75
           }
         ],

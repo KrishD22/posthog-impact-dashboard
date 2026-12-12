@@ -297,24 +297,39 @@ function Leaderboard({
 }
 
 function PullRequestRow({ pr }: { pr: PullRequestEvidence }) {
+  const isFamily = pr.evidenceKind === 'template_family'
+
   return (
     <tr>
       <td className="pr-number">
         <a href={pr.url} rel="noreferrer" target="_blank">
-          #{pr.number}
+          {isFamily ? `#${pr.number} rep.` : `#${pr.number}`}
         </a>
       </td>
       <td className="change-cell">
-        <strong>{cleanText(pr.title)}</strong>
-        <span>
-          {cleanText(pr.reason)}
-          {pr.templateFamily && pr.familySize
-            ? ` · template family of ${formatNumber(pr.familySize)}`
-            : ''}
-        </span>
+        {isFamily && pr.familySize ? (
+          <>
+            <strong>
+              {cleanText(pr.title)}: {formatNumber(pr.familySize)}-PR template
+              family, counted as {pr.rawPoints.toFixed(2)} raw
+            </strong>
+            <span>
+              Representative #{pr.number}:{' '}
+              {cleanText(pr.representativeTitle ?? '')}
+              {typeof pr.representativeRawPoints === 'number'
+                ? ` · best member ${pr.representativeRawPoints.toFixed(2)} raw`
+                : ''}
+            </span>
+          </>
+        ) : (
+          <>
+            <strong>{cleanText(pr.title)}</strong>
+            <span>{cleanText(pr.reason)}</span>
+          </>
+        )}
       </td>
       <td className="size-cell">
-        {cleanText(pr.significance)}
+        {isFamily ? 'Family' : cleanText(pr.significance)}
         {pr.reverted && <small> · reverted</small>}
       </td>
       <td className={`points-cell ${pr.reverted ? 'is-reverted' : ''}`}>
@@ -437,8 +452,11 @@ function DetailPanel({
               </tr>
             </thead>
             <tbody>
-              {engineer.evidence.prs.slice(0, 5).map((pr) => (
-                <PullRequestRow key={pr.number} pr={pr} />
+              {engineer.evidence.prs.map((pr) => (
+                <PullRequestRow
+                  key={`${pr.evidenceKind ?? 'pull_request'}-${pr.number}`}
+                  pr={pr}
+                />
               ))}
             </tbody>
           </table>
